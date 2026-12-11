@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" width="1024" height="1536">
+  <defs>
+    <radialGradient id="sombra-01" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#181715" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#181715" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#181715" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Sombra de chão -->
+  <ellipse cx="512" cy="1444" rx="215" ry="26" fill="url(#sombra-01)"/>
+  <!-- Mãos -->
+  <rect x="316" y="694" width="44" height="62" rx="18" fill="#8D5B42"/>
+  <rect x="664" y="694" width="44" height="62" rx="18" fill="#8D5B42"/>
+  <!-- Calça / Bermuda -->
+  
+      <path d="M396 720 L628 720 L664 1368 L536 1372 L512 910 L488 1372 L360 1368 Z" fill="#3C3F44" stroke="#181715" stroke-opacity="0.18" stroke-width="3"/>
+      <line x1="454" y1="734" x2="442" y2="1364" stroke="#27292D" stroke-width="4" stroke-opacity="0.65"/>
+      <line x1="570" y1="734" x2="582" y2="1364" stroke="#27292D" stroke-width="4" stroke-opacity="0.65"/>
+    
+  <!-- Calçados (sola em y=1444 = 94% de 1536) -->
+  <path d="M362 1352 L484 1352 L488 1428 L338 1432 Q328 1400 362 1352 Z" fill="#1D1B1A"/>
+  <rect x="336" y="1420" width="154" height="24" rx="8" fill="#11100F"/>
+  <path d="M540 1352 L662 1352 Q696 1400 686 1432 L536 1428 Z" fill="#1D1B1A"/>
+  <rect x="534" y="1420" width="154" height="24" rx="8" fill="#11100F"/>
+  <!-- Pescoço e Cabeça (topo em y=123 = 8% de 1536) -->
+  <rect x="480" y="264" width="64" height="72" rx="18" fill="#8D5B42"/>
+  <ellipse cx="512" cy="212" rx="64" ry="82" fill="#8D5B42"/>
+  <path d="M446 202 Q448 122 512 122 Q576 122 578 202 Q554 156 512 158 Q470 156 446 202 Z" fill="#1A1817"/>
+  <!-- Top -->
+  
+        <path d="M342 350 L432 318 L592 318 L682 350 L724 696 L650 704 L630 456 L626 732 L398 732 L394 456 L374 704 L300 696 Z" fill="#D8C7AF" stroke="#181715" stroke-opacity="0.18" stroke-width="3"/>
+        <line x1="512" y1="322" x2="512" y2="732" stroke="#BFA98B" stroke-width="4" stroke-opacity="0.7"/>
+        <rect x="424" y="542" width="66" height="84" rx="4" fill="#BFA98B" fill-opacity="0.45"/>
+        <rect x="534" y="542" width="66" height="84" rx="4" fill="#BFA98B" fill-opacity="0.45"/>
+      
+  <!-- Tag editorial discreta no canto inferior -->
+  <text x="512" y="1504" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" letter-spacing="4" fill="#6C665E" opacity="0.65">ESTRATO · LOOK 01 · ESTRATO LIVRE</text>
+</svg>

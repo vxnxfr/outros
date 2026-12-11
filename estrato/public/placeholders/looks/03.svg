@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" width="1024" height="1536">
+  <defs>
+    <radialGradient id="sombra-03" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#181715" stop-opacity="0.34"/>
+      <stop offset="65%" stop-color="#181715" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#181715" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Sombra de chão -->
+  <ellipse cx="512" cy="1444" rx="215" ry="26" fill="url(#sombra-03)"/>
+  <!-- Mãos -->
+  <rect x="316" y="694" width="44" height="62" rx="18" fill="#5A3828"/>
+  <rect x="664" y="694" width="44" height="62" rx="18" fill="#5A3828"/>
+  <!-- Calça / Bermuda -->
+  
+      <path d="M398 720 L626 720 L656 1052 L532 1058 L512 872 L492 1058 L368 1052 Z" fill="#262523" stroke="#181715" stroke-opacity="0.18" stroke-width="3"/>
+      <rect x="378" y="838" width="46" height="96" rx="4" fill="#191816"/>
+      <rect x="600" y="838" width="46" height="96" rx="4" fill="#191816"/>
+      <!-- pernas visíveis -->
+      <rect x="404" y="1054" width="66" height="296" rx="18" fill="#5A3828"/>
+      <rect x="554" y="1054" width="66" height="296" rx="18" fill="#5A3828"/>
+      <!-- meias -->
+      <rect x="404" y="1282" width="66" height="70" fill="#EAE4D7"/>
+      <rect x="554" y="1282" width="66" height="70" fill="#EAE4D7"/>
+    
+  <!-- Calçados (sola em y=1444 = 94% de 1536) -->
+  <path d="M362 1352 L484 1352 L488 1428 L338 1432 Q328 1400 362 1352 Z" fill="#543D30"/>
+  <rect x="336" y="1420" width="154" height="24" rx="8" fill="#2B1F18"/>
+  <path d="M540 1352 L662 1352 Q696 1400 686 1432 L536 1428 Z" fill="#543D30"/>
+  <rect x="534" y="1420" width="154" height="24" rx="8" fill="#2B1F18"/>
+  <!-- Pescoço e Cabeça (topo em y=123 = 8% de 1536) -->
+  <rect x="480" y="264" width="64" height="72" rx="18" fill="#5A3828"/>
+  <ellipse cx="512" cy="212" rx="64" ry="82" fill="#5A3828"/>
+  <path d="M446 202 Q448 122 512 122 Q576 122 578 202 Q554 156 512 158 Q470 156 446 202 Z" fill="#141312"/>
+  <!-- Top -->
+  
+        <path d="M356 348 L434 326 L590 326 L668 348 L718 486 L646 512 L622 446 L622 720 L402 720 L402 446 L378 512 L306 486 Z" fill="#5E6B52" stroke="#181715" stroke-opacity="0.16" stroke-width="3"/>
+        <path d="M476 326 Q512 358 548 326" fill="none" stroke="#46523C" stroke-width="6"/>
+      
+  <!-- Tag editorial discreta no canto inferior -->
+  <text x="512" y="1504" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" letter-spacing="4" fill="#6C665E" opacity="0.65">ESTRATO · LOOK 03 · VIADUTO</text>
+</svg>

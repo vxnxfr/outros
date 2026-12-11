@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#EAE4D7"/>
+  
+    <path d="M400 120 C400 94 426 84 426 106 C426 122 400 128 400 144" fill="none" stroke="#8C7E6A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M220 226 L400 144 L580 226" fill="none" stroke="#A6825B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M210 232 L322 198 L478 198 L590 232 L670 398 L572 440 L544 366 L544 780 L256 780 L256 366 L228 440 L130 398 Z" fill="#5E6B52" stroke="#181715" stroke-opacity="0.15" stroke-width="4"/>
+  <path d="M352 198 Q400 242 448 198" fill="none" stroke="#46523C" stroke-width="10"/>
+  <text x="400" y="924" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" letter-spacing="3" fill="#6C665E">CAMISA BOXY MUSGO</text>
+</svg>

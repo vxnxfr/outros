@@ -1,0 +1,247 @@
+.painel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  border-left: 1px solid var(--fio);
+  background: var(--branco);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.painel-cabeca {
+  padding: 22px var(--painel-respiro) 14px;
+  border-bottom: 1px solid var(--fio);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.painel-titulo {
+  font-family: var(--fonte-display);
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.painel-alternar {
+  display: none;
+}
+
+.painel-fechar {
+  display: none;
+}
+.painel[data-estado="sacola"] .painel-fechar {
+  display: inline-grid;
+}
+
+.painel-corpo {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px var(--painel-respiro) 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.linhas {
+  display: flex;
+  flex-direction: column;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--fio-linha);
+  transition: background 0.2s;
+}
+.linha.is-ativa {
+  background: rgb(181 83 54 / 0.08);
+  margin: 0 calc(-1 * var(--painel-respiro));
+  padding: 13px var(--painel-respiro);
+}
+
+.foto {
+  position: relative;
+  width: 74px;
+  height: 92px;
+  border-radius: var(--raio-card);
+  background: var(--superficie);
+  overflow: hidden;
+}
+.foto--branco {
+  background: var(--branco);
+  border: 1px solid var(--fio);
+}
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.foto .num {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--branco);
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.foto .selo {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--acento-texto);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.linha-texto .nome {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.25;
+}
+.linha-texto .rotulo {
+  font-size: 11px;
+  color: var(--apoio);
+  margin-top: 2px;
+}
+.linha-texto .preco {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.mais {
+  position: relative;
+}
+.mais .mais-feito {
+  display: none;
+}
+.mais.is-feito {
+  background: var(--sucesso);
+  border-color: var(--sucesso);
+  color: var(--branco);
+}
+.mais.is-feito .mais-icone {
+  display: none;
+}
+.mais.is-feito .mais-feito {
+  display: grid;
+  place-items: center;
+}
+
+.sacola-qtd-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--fio-forte);
+  border-radius: 999px;
+  background: var(--fundo);
+}
+.qtd-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+}
+.qtd-num {
+  min-width: 18px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.painel-espaco {
+  flex: 1;
+  min-height: 12px;
+}
+
+.fecho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 14px 0 12px;
+}
+.fecho-titulo {
+  font-weight: 700;
+  font-size: 14px;
+}
+.fecho-frase {
+  font-size: 12px;
+  color: var(--acento);
+  font-weight: 600;
+}
+.fecho-precos {
+  text-align: right;
+}
+.preco-antigo {
+  display: block;
+  font-size: 12px;
+  color: var(--apoio);
+}
+.preco-conjunto {
+  font-size: var(--t-conjunto);
+  font-weight: 800;
+}
+
+.painel-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.linha--vazia {
+  grid-template-columns: 1fr;
+  border-bottom: 0;
+  padding: 28px 0;
+}
+.apoio-painel {
+  color: var(--apoio);
+  text-align: center;
+}
+
+@media (max-width: 899px) {
+  .painel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto;
+    max-height: 80svh;
+    border-left: 0;
+    border-top: 1px solid var(--fio-forte);
+    border-radius: 18px 18px 0 0;
+    transform: translateY(calc(100% - var(--folha)));
+    transition: transform 0.38s var(--c-suave);
+    z-index: 45;
+  }
+  .painel.is-aberta {
+    transform: translateY(0);
+  }
+  .painel-cabeca {
+    height: var(--folha);
+    padding: 0 var(--margem);
+  }
+  .painel-alternar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .painel.is-aberta .painel-seta {
+    transform: rotate(180deg);
+  }
+}

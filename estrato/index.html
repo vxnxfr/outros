@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F1E8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://viacep.com.br ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <title>ESTRATO — Camadas de vestir · Streetwear Autoral</title>
+    <meta
+      name="description"
+      content="ESTRATO: streetwear autoral brasileiro. Provador interativo com quatro looks completos e compra direta pelo site."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="ESTRATO — Camadas de vestir · Streetwear Autoral" />
+    <meta property="og:description" content="Provador interativo com quatro looks completos e compra direta pelo site." />
+    <meta property="og:image" content="./loja/rua/praca-1920.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      .intro-estrato {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        background: #F5F1E8;
+        color: #181715;
+        display: grid;
+        place-items: center;
+        transition: opacity 0.3s ease;
+      }
+      .intro-estrato.is-saindo {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .intro-estrato canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .intro-estrato .intro-logo {
+        width: 112px;
+        height: auto;
+        transition: opacity 0.2s;
+      }
+      .intro-estrato.tem-3d .intro-logo {
+        opacity: 0;
+      }
+      .intro-aberta .intro-estrato {
+        pointer-events: none;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/styles/site.css" />
+  </head>
+  <body>
+    <div class="intro-estrato" id="intro-estrato" aria-hidden="true">
+      <svg class="intro-logo" viewBox="0 0 120 48" fill="currentColor">
+        <path d="M16 6H116V16H16ZM8 19H104V29H8ZM0 32H92V42H0Z" />
+      </svg>
+      <canvas></canvas>
+    </div>
+
+    <header class="nav-estrato" data-secao="nav"></header>
+
+    <main>
+      <section class="provador" id="provador" aria-label="Provador ESTRATO">
+        <div class="palco" data-secao="palco"></div>
+        <div class="trilho" data-secao="trilho"></div>
+        <aside class="painel" data-secao="painel" aria-label="Peças do look e sacola"></aside>
+      </section>
+
+      <section class="manifesto" id="manifesto" data-secao="manifesto" data-nav-escuro></section>
+      <section class="arara" id="arara" data-secao="arara"></section>
+      <section class="movimento" id="movimento" data-secao="movimento" data-nav-escuro></section>
+      <section class="categorias" id="categorias" data-secao="categorias"></section>
+      <section class="vitrine" id="vitrine" data-secao="vitrine"></section>
+      <section class="rua" id="rua" data-secao="rua"></section>
+    </main>
+
+    <footer class="rodape" id="rodape" data-secao="rodape" data-nav-escuro></footer>
+    <div class="checkout-estrato" data-secao="checkout" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

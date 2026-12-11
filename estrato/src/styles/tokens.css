@@ -1,0 +1,110 @@
+/* Tokens da ESTRATO — Paleta editorial quente e tátil.
+   --su  escala de texto e interface a partir de 1280px
+   --u   estrutura do provador em 1440px
+   --h   cena do provador em 900px de altura */
+:root {
+  --fundo: #F5F1E8;
+  --branco: #FAF7F0;
+  --superficie: #EAE4D7;
+  --superficie-forte: #DFD8C8;
+  --fio-nav: #D8D0C1;
+  --fio: #D8D0C1;
+  --fio-linha: #D8D0C1;
+  --fio-forte: #B9B0A1;
+  --trilho: #D8D0C1;
+  --trilho-visitado: #9C958B;
+  --trilho-ativo: #181715;
+  --tinta: #181715;
+  --texto: #181715;
+  --apoio: #6C665E;
+  --rotulo: #6C665E;
+  --trilho-nome: #3A3631;
+  --acento: #B55336;
+  --acento-escuro: #964229;
+  --acento-texto: #FAF7F0;
+  --sucesso: #2E6B47;
+  --erro: #A63329;
+  --botao: #181715;
+  --botao-hover: #3A3631;
+  --botao-entrada: #9C958B;
+  --pino: #181715;
+  --foto: var(--superficie);
+  --etiqueta: rgb(245 241 232 / 0.94);
+  --etiqueta-fim: rgb(245 241 232 / 0);
+  --cursor-bolha: rgb(223 216 200 / 0.72);
+  --cursor-bolha-fim: rgb(223 216 200 / 0);
+  --cursor-rotulo: #3A3631;
+
+  --escuro: #161513;
+  --escuro-texto: #F5F1E8;
+  --escuro-apoio: #9C958B;
+  --escuro-fio: #2E2B27;
+
+  --raio-pilula: 30px;
+  --raio-card: 4px;
+
+  --fonte: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --fonte-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --fonte-editorial: 'Instrument Serif', Georgia, serif;
+
+  --su: min(1px, 100vw / 1280);
+  --u: min(1px, 100vw / 1440);
+  --h: calc(100svh / 900);
+
+  --nav: calc(72 * var(--su));
+  --painel: calc(368 * var(--u));
+  --painel-respiro: calc(28 * var(--u));
+  --margem: calc(52 * var(--u));
+  --linha: min(16.9svh, calc(136 * var(--u)));
+
+  --corpo: 60.1svh;
+  --recuo: 0.89;
+  --recorte-alt: calc(var(--corpo) * var(--recuo) / 0.859);
+  --recorte-sola: 0.939;
+  --foco-escala: 1.205;
+  --foco-pes: 94;
+
+  --t-titulo: calc(58 * var(--su));
+  --t-subtitulo: calc(19 * var(--su));
+  --t-foco-nome: calc(32 * var(--su));
+  --t-ui: calc(14 * var(--su));
+  --t-preco: calc(13 * var(--su));
+  --t-nav: calc(14 * var(--su));
+  --t-rotulo: max(12px, calc(12 * var(--su)));
+  --t-botao: calc(15 * var(--su));
+  --t-conjunto: calc(18 * var(--u));
+  --logo-alt: calc(22 * var(--su));
+
+  --c-fila: cubic-bezier(0.33, 1, 0.68, 1);
+  --c-suave: cubic-bezier(0.5, 1, 0.89, 1);
+  --c-trilho: cubic-bezier(0.25, 1, 0.5, 1);
+  --c-pino: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --t-hover: 0.2s var(--c-suave);
+  --t-toque: 0.14s var(--c-suave);
+  --aperto: 0.94;
+  --aperto-largo: 0.98;
+
+  color-scheme: light;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --u: var(--su);
+    --h: calc(100svh / 844);
+    --nav: calc(56 * var(--su));
+    --nav-links: calc(36 * var(--su));
+    --margem: calc(20 * var(--su));
+    --folha: calc(64 * var(--su));
+    --corpo: 52svh;
+    --foco-escala: 1.15;
+    --foco-pes: 87.5;
+    --t-titulo: calc(34 * var(--su));
+    --t-foco-nome: calc(24 * var(--su));
+    --t-subtitulo: calc(17 * var(--su));
+    --t-rotulo: max(11px, calc(12 * var(--su)));
+    --t-botao: calc(15 * var(--su));
+    --linha: calc(120 * var(--su));
+  }
+}

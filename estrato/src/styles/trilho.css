@@ -1,0 +1,71 @@
+.trilho {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px var(--margem) 22px;
+  border-top: 1px solid var(--fio);
+  z-index: 25;
+  background: var(--fundo);
+}
+
+.trilho-segs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.trilho-seg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 4px 0;
+}
+
+.trilho-barra {
+  height: 2px;
+  background: var(--trilho);
+  position: relative;
+  overflow: hidden;
+}
+.trilho-barra i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--trilho-ativo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--c-trilho);
+}
+.trilho-seg.is-visitado .trilho-barra i {
+  background: var(--trilho-visitado);
+  transform: scaleX(1);
+}
+.trilho-seg.is-ativo .trilho-barra i {
+  background: var(--acento);
+  transform: scaleX(1);
+}
+
+.trilho-nome {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--apoio);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trilho-seg.is-ativo .trilho-nome {
+  color: var(--tinta);
+}
+
+@media (max-width: 899px) {
+  .trilho {
+    padding: 10px var(--margem) 12px;
+  }
+  .trilho-nome {
+    font-size: 11px;
+  }
+}

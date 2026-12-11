@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="mvc-entardecer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D58C5E"/>
+      <stop offset="100%" stop-color="#5B392C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#mvc-entardecer)"/>
+  <g opacity="0.18" stroke="#FAF7F0" stroke-width="3">
+    <line x1="0" y1="480" x2="1080" y2="480"/>
+    <line x1="0" y1="1380" x2="1080" y2="1380"/>
+  </g>
+  <g transform="translate(390, 520)">
+    <ellipse cx="150" cy="820" rx="180" ry="26" fill="#000" opacity="0.35"/>
+    <path d="M90 290 L220 290 L265 770 L175 775 L150 480 L95 775 L15 760 Z" fill="#E6DEC9"/>
+    <path d="M68 120 L222 120 L256 320 L74 320 Z" fill="#B55336"/>
+    <circle cx="152" cy="64" r="44" fill="#C99676"/>
+  </g>
+</svg>

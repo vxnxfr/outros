@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 900" width="2100" height="900">
+  <rect width="2100" height="900" fill="#C6BEB0"/>
+  <rect x="0" y="0" width="1240" height="680" fill="#A89F91" opacity="0.55"/>
+  <rect x="0" y="680" width="2100" height="220" fill="#2A2825" opacity="0.16"/>
+  <!-- Vão arquitetÃ´nico no fundo -->
+  <rect x="1380" y="120" width="460" height="560" fill="#FAF7F0" opacity="0.22"/>
+  <g transform="translate(870, 140)">
+    <ellipse cx="180" cy="675" rx="140" ry="18" fill="#181715" opacity="0.22"/>
+    <path d="M110 270 H250 L270 660 H205 L180 430 L155 660 H90 Z" fill="#3C3F44"/>
+    <path d="M90 120 H270 L295 290 H65 Z" fill="#D8C7AF"/>
+    <circle cx="180" cy="64" r="40" fill="#A67458"/>
+  </g>
+  <text x="90" y="820" font-family="system-ui, sans-serif" font-size="24" letter-spacing="5" fill="#181715" opacity="0.55">ESTRATO · PRAÃ‡A DAS ARTES · LOOK 01</text>
+</svg>

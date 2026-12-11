@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#EAE4D7"/>
+  <rect x="226" y="196" width="348" height="22" rx="6" fill="#A6825B"/>
+  <path d="M240 230 H560 L608 660 L432 668 L400 440 L368 668 L192 660 Z" fill="#262523" stroke="#181715" stroke-opacity="0.16" stroke-width="4"/>
+  <rect x="240" y="220" width="320" height="34" fill="#191816"/>
+  <text x="400" y="924" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" letter-spacing="3" fill="#6C665E">BERMUDA CARGO CARVÃO</text>
+</svg>
