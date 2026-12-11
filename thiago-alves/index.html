@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Thiago Alves · Fotografia, Audiovisual &amp; Direção Criativa</title>
+    <meta name="description" content="Portfólio autoral de Thiago Alves — jovem negro da periferia de São Paulo que transformou sua trajetória através da fotografia, do audiovisual e da direção criativa." />
+    <meta name="theme-color" content="#070708" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/img/thiago-perfil.jpg" fetchpriority="high" />
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#hero" aria-label="Thiago Alves, início">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><path fill-rule="evenodd" d="M14 22H52V34H39V78H27V34H14Z M54 78L64 22H78L88 78H76L74 64H68L66 78ZM69.5 53H72.5L71 37Z"/></svg>
+        </span>
+        <span class="brand__name">THIAGO ALVES</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#acervo" data-nav="acervo">Acervo</a>
+        <a href="#historia" data-nav="historia">História</a>
+        <a href="#cor" data-nav="cor">Cor</a>
+        <a href="#contato" data-nav="contato">Contato</a>
+      </nav>
+
+      <div class="topbar__right">
+        <span class="rec-pill"><i class="rec-dot" aria-hidden="true"></i> SP · DISPONÍVEL</span>
+        <a class="topbar__cta" href="https://wa.me/5511910964241?text=Oi%20Thiago%2C%20vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp ↗</a>
+      </div>
+      <i class="scroll-progress" id="scroll-progress" aria-hidden="true"></i>
+    </header>
+
+    <main>
+      <!-- HERO WEBGL -->
+      <section class="hero" id="hero">
+        <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+        <!-- Viewfinder HUD 35mm -->
+        <div class="hud" aria-hidden="true">
+          <span class="hud__corner hud__corner--tl"></span>
+          <span class="hud__corner hud__corner--tr"></span>
+          <span class="hud__corner hud__corner--bl"></span>
+          <span class="hud__corner hud__corner--br"></span>
+          <div class="hud__top">
+            <span class="mono"><i class="rec-dot"></i> REC · <span id="hud-timecode">00:00:00:00</span></span>
+            <span class="mono">35MM · ISO 800 · F/1.8 · SÃO PAULO</span>
+          </div>
+        </div>
+
+        <div class="hero__content container">
+          <div class="hero__left">
+            <p class="eyebrow mono">00 / DIREÇÃO AUDIOVISUAL &amp; FOTOGRAFIA</p>
+            <h1 class="hero__title">
+              <span>THIAGO</span>
+              <span class="serif-accent">Alves</span>
+            </h1>
+            <p class="hero__lead">
+              Jovem negro da periferia de São Paulo que transformou a câmera em ferramenta de virada. Do corre na quebrada à direção criativa — imagem com grão, verdade e presença.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#acervo">Explorar acervo ↓</a>
+              <a class="btn btn--ghost" href="#historia">Ler minha história</a>
+            </div>
+          </div>
+
+          <p class="hero__caption mono">
+            <span class="amber">CÂMERA ATIVA</span>
+            <span>MOVA O CURSOR SOBRE A LENTE</span>
+          </p>
+        </div>
+
+        <div class="hero__bottom container">
+          <div class="hero__strip" id="hero-series-strip" aria-label="Acesso rápido às séries"></div>
+          <a class="mono link-amber hero__enter" href="#acervo">SALA DE PROJEÇÃO →</a>
+        </div>
+      </section>
+
+      <!-- 01 / GALERIA ESPACIAL -->
+      <section class="section gallery-section" id="acervo">
+        <div class="container">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow mono">01 / ACERVO SELECIONADO</p>
+              <h2 class="section__title">O olhar que nasceu <span class="serif-inline">na rua.</span></h2>
+            </div>
+
+            <div class="gallery-controls">
+              <div class="filter-group" role="group" aria-label="Filtrar séries por categoria">
+                <button class="chip is-active" type="button" data-filter="todos" aria-pressed="true">Todas (06)</button>
+                <button class="chip" type="button" data-filter="rua" aria-pressed="false">Periferia &amp; Rua</button>
+                <button class="chip" type="button" data-filter="editorial" aria-pressed="false">Editorial</button>
+                <button class="chip" type="button" data-filter="documental" aria-pressed="false">Documental</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Modo de visualização">
+                <button class="segmented__btn is-active" type="button" data-view="stage" aria-pressed="true">Projeção</button>
+                <button class="segmented__btn" type="button" data-view="grid" aria-pressed="false">Índice</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Palco Orbital -->
+        <div class="stage3d" id="stage3d">
+          <canvas class="stage3d__canvas" id="gallery-canvas" data-cursor="ARRASTE"></canvas>
+
+          <div class="stage3d__hud container">
+            <div class="stage3d__info">
+              <span class="mono amber" id="g3d-meta">01 · PERIFERIA &amp; RUA · HELIÓPOLIS, SP</span>
+              <h3 class="stage3d__title" id="g3d-title">Helipa.</h3>
+              <p class="stage3d__desc" id="g3d-desc"></p>
+            </div>
+
+            <div class="stage3d__actions">
+              <div class="stage3d__nav">
+                <button class="icon-btn" type="button" id="g3d-prev" aria-label="Série anterior">←</button>
+                <span class="mono" id="g3d-counter">01 / 06</span>
+                <button class="icon-btn" type="button" id="g3d-next" aria-label="Próxima série">→</button>
+              </div>
+              <button class="btn btn--primary" type="button" id="g3d-open">Abrir série (3 fotos) ↗</button>
+            </div>
+          </div>
+
+          <!-- Navegação direta entre as 6 séries -->
+          <div class="stage3d__strip container" id="g3d-strip" role="navigation" aria-label="Selecionar série"></div>
+        </div>
+
+        <!-- Índice Editorial Alternativo -->
+        <div class="container">
+          <ul class="editorial-grid" id="editorial-grid" hidden></ul>
+        </div>
+      </section>
+
+      <!-- 02 / HISTÓRIA E TRAJETÓRIA -->
+      <section class="section story-section" id="historia">
+        <div class="container">
+          <div class="story-editorial">
+            <div class="story-editorial__left" data-reveal>
+              <p class="eyebrow mono">02 / DA QUEBRADA AO SET</p>
+              <h2 class="section__title">A câmera não mudou minha origem. <span class="serif-inline">Amplificou minha voz.</span></h2>
+
+              <div class="story-acts">
+                <article class="story-act">
+                  <span class="mono amber">ATO I · A RAIZ</span>
+                  <p>
+                    Criado na periferia de São Paulo, comecei fotografando com equipamento emprestado entre bicos e trajetos longos de ônibus. Registrar os amigos, os bailes e a rua foi o jeito que encontrei de provar que o nosso cotidiano merece quadro de cinema.
+                  </p>
+                </article>
+                <article class="story-act">
+                  <span class="mono amber">ATO II · A VIRADA</span>
+                  <p>
+                    O que nasceu como sobrevivência virou linguagem autoral. Hoje assino direção criativa, fotografia documental, retratos editoriais e color grading — conectando a potência da quebrada a palcos, artistas e grandes campanhas sem perder a verdade.
+                  </p>
+                </article>
+              </div>
+
+              <blockquote class="manifesto__quote">
+                “Não nasci pra pedir permissão pra ocupar a tela. Cada grão de filme aqui carrega quem veio antes e quem corre comigo.”
+              </blockquote>
+
+              <div class="editorial-stats">
+                <div><strong>6+</strong><span class="mono muted">ANOS DE AUDIOVISUAL</span></div>
+                <div><strong>80+</strong><span class="mono muted">ENSAIOS &amp; CLIPES</span></div>
+                <div><strong>SP → BR</strong><span class="mono muted">BASE &amp; ATUAÇÃO</span></div>
+              </div>
+
+              <ul class="specialties" id="specialties-list"></ul>
+            </div>
+
+            <div class="story-diptych" data-reveal>
+              <figure class="story__photo story__photo--main" data-cursor="VER SÉRIE">
+                <img src="/img/helipa-02.jpg" alt="Cena documental em Heliópolis em preto e branco com bandeiras e comunidade reunida" loading="lazy" decoding="async" />
+                <figcaption class="mono"><span>01 · TERRITÓRIO / HELIÓPOLIS</span><span class="amber">KODAK TRI-X 400</span></figcaption>
+              </figure>
+              <figure class="story__photo story__photo--offset" data-cursor="VER SÉRIE">
+                <img src="/img/nao-nasci-02.jpg" alt="Retrato editorial externo em concreto urbano da série Não nasci pra isso." loading="lazy" decoding="async" />
+                <figcaption class="mono"><span>02 · ATITUDE / NÃO NASCI PRA ISSO</span><span class="amber">28MM · P&amp;B</span></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Rolo de Filme 35mm Interativo -->
+          <div class="filmstrip" data-reveal>
+            <div class="filmstrip__head">
+              <span class="mono amber">ROLO 35MM · TRAJETÓRIA AUTORAL</span>
+              <span class="mono muted">CLIQUE NOS FRAMES PARA LER CADA FASE · 2019 → 2026</span>
+            </div>
+            <div class="filmstrip__sprockets" aria-hidden="true"></div>
+            <ol class="filmstrip__grid" id="timeline-grid"></ol>
+            <div class="filmstrip__sprockets" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / LABORATÓRIO DE COR -->
+      <section class="section color-section" id="cor">
+        <div class="container color-grid">
+          <div class="color-copy">
+            <p class="eyebrow mono">03 / LABORATÓRIO DE COR</p>
+            <h2 class="section__title">Do bruto <span class="serif-inline">à atmosfera.</span></h2>
+            <p class="color-copy__text">
+              Cada série nasce na luz da rua ou do estúdio e ganha corpo na ilha de edição. Escolha um frame real do acervo, alterne o look e arraste para comparar o arquivo plano com a colorização final.
+            </p>
+
+            <div class="lab-block">
+              <span class="mono muted">FRAME DE TESTE</span>
+              <div class="lut-list" role="group" aria-label="Selecionar frame">
+                <button class="chip is-active" type="button" data-frame="2000s" aria-pressed="true">01 · 2000's.</button>
+                <button class="chip" type="button" data-frame="helipa" aria-pressed="false">02 · Helipa.</button>
+                <button class="chip" type="button" data-frame="paulista" aria-pressed="false">03 · Paulista</button>
+              </div>
+            </div>
+
+            <div class="lab-block">
+              <span class="mono muted">ASSINATURA DE COR (LUT)</span>
+              <div class="lut-list" role="group" aria-label="Selecionar LUT de cor">
+                <button class="chip is-active" type="button" data-lut="amber" aria-pressed="true">Grade Original</button>
+                <button class="chip" type="button" data-lut="bw" aria-pressed="false">Tri-X P&amp;B 35mm</button>
+                <button class="chip" type="button" data-lut="cinema" aria-pressed="false">Tungstênio Frio</button>
+              </div>
+            </div>
+
+            <div class="telemetry mono">
+              <div><span class="muted">TEMP</span><strong id="lut-temp">3200K ÂMBAR</strong></div>
+              <div><span class="muted">CONTRASTE</span><strong id="lut-contrast">+14 CURVA S</strong></div>
+              <div><span class="muted">PELÍCULA</span><strong id="lut-grain">KODAK 400</strong></div>
+            </div>
+          </div>
+
+          <div class="color-stage" id="color-stage" data-cursor="DESLIZE" style="--split: 50%">
+            <img class="color-stage__after" id="color-after-img" src="/img/2000s-01.jpg" alt="Frame final colorizado da série 2000's." loading="lazy" decoding="async" />
+            <div class="color-stage__before">
+              <img id="color-before-img" src="/img/2000s-01.jpg" alt="Frame em perfil plano RAW sem tratamento" loading="lazy" decoding="async" />
+            </div>
+            <span class="color-badge color-badge--left mono">RAW / LOG PLANO</span>
+            <span class="color-badge color-badge--right mono" id="color-after-badge">Grade Original</span>
+            <span class="color-handle" aria-hidden="true">↔</span>
+            <input class="color-range" id="color-range" type="range" min="0" max="100" value="50" aria-label="Comparar arquivo bruto com colorização final" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / CONTATO -->
+      <section class="section contact-section" id="contato">
+        <div class="container contact-grid">
+          <div class="contact-left">
+            <p class="eyebrow mono">04 / PRÓXIMA CENA</p>
+            <h2 class="section__title">Vamos rodar o seu <span class="serif-inline">próximo projeto.</span></h2>
+            <p class="contact-left__text">
+              Orçamentos, direção criativa, fotografia editorial, videoclipes e coberturas documentais. Fale diretamente pelo WhatsApp ou acompanhe o arquivo diário no Instagram.
+            </p>
+
+            <ul class="contact-links">
+              <li>
+                <a href="https://wa.me/5511910964241?text=Oi%20Thiago%2C%20vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+                  <span class="mono muted">WHATSAPP DIRETO</span>
+                  <strong>(11) 91096-4241 ↗</strong>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/thi.archive/" target="_blank" rel="noopener">
+                  <span class="mono muted">INSTAGRAM</span>
+                  <strong>@thi.archive ↗</strong>
+                </a>
+              </li>
+              <li>
+                <div class="contact-static">
+                  <span class="mono muted">BASE</span>
+                  <strong>São Paulo, SP · Atuação Nacional</strong>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="clapper mono">
+              <span>PROD. THIAGO ALVES</span>
+              <span>CENA 04 · WHATSAPP</span>
+            </div>
+
+            <div class="field">
+              <span class="mono">TIPO DE PROJETO</span>
+              <div class="service-chips" id="service-chips" role="group" aria-label="Tipo de projeto">
+                <button class="chip is-active" type="button" data-service="Fotografia Editorial" aria-pressed="true">Fotografia</button>
+                <button class="chip" type="button" data-service="Audiovisual / Videoclipe" aria-pressed="false">Audiovisual</button>
+                <button class="chip" type="button" data-service="Direção Criativa" aria-pressed="false">Direção Criativa</button>
+                <button class="chip" type="button" data-service="Cobertura Documental" aria-pressed="false">Documental</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="mono">SEU NOME</span>
+              <input type="text" name="nome" placeholder="Como prefere ser chamado" required />
+            </label>
+
+            <label class="field">
+              <span class="mono">QUAL HISTÓRIA VAMOS CONTAR?</span>
+              <textarea name="mensagem" rows="4" placeholder="Data prevista, cidade, referência ou ideia inicial..." required></textarea>
+            </label>
+
+            <button class="btn btn--primary btn--full" type="submit">Enviar briefing pelo WhatsApp →</button>
+            <p class="form-feedback mono" id="form-feedback" hidden>ABRINDO WHATSAPP COM SEU BRIEFING...</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <span class="brand__name">THIAGO ALVES</span>
+      <span class="mono muted">© 2026 · FOTOGRAFIA, AUDIOVISUAL &amp; DIREÇÃO CRIATIVA · @THI.ARCHIVE</span>
+      <a class="mono link-amber" href="#hero">TOPO ↑</a>
+    </footer>
+
+    <!-- LIGHTBOX EDITORIAL FULLSCREEN -->
+    <dialog class="lb" id="lightbox" aria-labelledby="lb-title">
+      <div class="lb__shell">
+        <header class="lb__head">
+          <div>
+            <span class="mono amber" id="lb-meta"></span>
+            <h2 class="lb__title" id="lb-title"></h2>
+          </div>
+          <button class="icon-btn lb__close" type="button" id="lb-close" aria-label="Fechar galeria">×</button>
+        </header>
+
+        <p class="lb__desc" id="lb-desc"></p>
+
+        <div class="lb__viewer">
+          <button class="icon-btn lb__arrow lb__arrow--prev" type="button" id="lb-prev" aria-label="Foto anterior">←</button>
+          <img class="lb__img" id="lb-img" src="" alt="" />
+          <button class="icon-btn lb__arrow lb__arrow--next" type="button" id="lb-next" aria-label="Próxima foto">→</button>
+        </div>
+
+        <footer class="lb__foot">
+          <div class="lb__thumbs" id="lb-thumbs"></div>
+          <span class="mono" id="lb-counter">01 / 03</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
