@@ -1,6 +1,16 @@
-# Dependencies
+# Dependencies & build
 node_modules/
+dist/
 package-lock.json
+
+# Raw drafts & generated captures
+raw-assets/
+arquivos/
+*.webm
+AGENTS.md
+CLAUDE.md
+COMECE-AQUI.md
+PROMPT.md
 
 # Temporary browser profiles & lock files
 .tmp_*
@@ -32,4 +42,3 @@ $RECYCLE.BIN/
 .vscode/
 .idea/
 *.swp
-
