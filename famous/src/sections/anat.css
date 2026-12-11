@@ -1,0 +1,242 @@
+.anat {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.anat__head {
+  position: absolute;
+  top: clamp(78px, 11vh, 116px);
+  left: var(--gutter);
+  z-index: 4;
+  max-width: 440px;
+  pointer-events: none;
+}
+
+.anat__title {
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 44px);
+  line-height: 0.98;
+}
+
+.anat__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.anat__bottle {
+  position: relative;
+  height: 96vh;
+  height: 96svh;
+  aspect-ratio: 1024 / 1536;
+  background: var(--bg);
+  transform: translateZ(0);
+}
+
+.part {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  mix-blend-mode: lighten;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.part--1 {
+  top: 0%;
+  height: 24.21875%;
+  z-index: 4;
+}
+
+.part--2 {
+  top: 24.21875%;
+  height: 16.015625%;
+  z-index: 3;
+}
+
+.part--3 {
+  top: 40.234375%;
+  height: 43.359375%;
+  z-index: 2;
+}
+
+.part--4 {
+  top: 83.59375%;
+  height: 16.40625%;
+  z-index: 1;
+}
+
+.part img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* Callouts anchored to bottle coordinates */
+.callout {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.callout--right {
+  transform: translateY(-50%);
+}
+
+.callout--left {
+  transform: translate(-100%, -50%);
+  flex-direction: row-reverse;
+}
+
+.callout__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex: none;
+  transform: scale(0);
+}
+
+.callout__wire {
+  width: var(--len, 120px);
+  height: 1px;
+  background: rgba(232, 236, 242, 0.45);
+  flex: none;
+  transform: scaleX(0);
+}
+
+.callout--right .callout__wire {
+  transform-origin: left center;
+}
+
+.callout--left .callout__wire {
+  transform-origin: right center;
+}
+
+.callout__text {
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.callout--left .callout__text {
+  text-align: right;
+}
+
+.callout__k {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.callout__v {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Anchors on the 1024x1536 bottle */
+.callout--1 {
+  --x: 68%;
+  --y: 12%;
+  --len: clamp(70px, 9vw, 150px);
+}
+
+.callout--2 {
+  --x: 60%;
+  --y: 32%;
+  --len: clamp(80px, 10vw, 170px);
+}
+
+.callout--3 {
+  --x: 25%;
+  --y: 62%;
+  --len: clamp(80px, 10vw, 170px);
+}
+
+.callout--4 {
+  --x: 45%;
+  --y: 91%;
+  --len: clamp(70px, 9vw, 150px);
+}
+
+.anat__counter {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(20px, 3.2vh, 34px);
+  z-index: 5;
+}
+
+@media (max-width: 768px) {
+  .anat__head {
+    top: calc(var(--nav-h) + 16px);
+    right: var(--gutter);
+    max-width: none;
+  }
+
+  .anat__title {
+    font-size: clamp(20px, 6.0vw, 30px);
+  }
+
+  .anat__stage {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    align-items: center;
+    padding: calc(var(--nav-h) + 100px) var(--gutter) 48px;
+    gap: 12px;
+  }
+
+  .anat__bottle {
+    height: auto;
+    width: 100%;
+    max-height: 68svh;
+    justify-self: start;
+  }
+
+  .anat__callouts {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .callout {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .callout__dot {
+    margin-top: 5px;
+  }
+
+  .callout__wire {
+    display: none;
+  }
+
+  .callout__text {
+    padding: 0;
+    white-space: normal;
+  }
+
+  .callout--left .callout__text {
+    text-align: left;
+  }
+
+  .callout__v {
+    font-size: 12px;
+  }
+}

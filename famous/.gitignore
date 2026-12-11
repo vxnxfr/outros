@@ -1,0 +1,17 @@
+# Dependências e build gerado
+node_modules/
+dist/
+package-lock.json
+
+# Insumos brutos, rascunhos e arquivos do template original
+arquivos/
+AGENTS.md
+CLAUDE.md
+COMECE-AQUI.md
+PROMPT.md
+
+# Variáveis locais e logs
+.env
+.env.*
+*.log
+*.tmp

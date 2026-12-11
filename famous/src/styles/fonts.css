@@ -1,0 +1,39 @@
+@font-face {
+  font-family: 'Famous Obelisk';
+  src: url('../assets/fonts/FamousObelisk-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Famous Nocturne';
+  src: url('../assets/fonts/FamousNocturne-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Famous Nocturne';
+  src: url('../assets/fonts/FamousNocturne-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Famous Atelier';
+  src: url('../assets/fonts/FamousAtelier-Sans.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Famous Cipher';
+  src: url('../assets/fonts/FamousCipher-Mono.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

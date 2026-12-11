@@ -1,0 +1,11 @@
+FAMOUS FOUNDRY — BESPOKE TYPE SYSTEM (SIL OFL 1.1)
+
+The five bespoke OpenType fonts in this folder were geometrically sculpted and compiled
+via sereno/scripts/build-bespoke-fonts.mjs for the FAMOUS fragrance experience:
+
+- FamousObelisk-Bold.otf (derived from Cinzel, SIL OFL 1.1)
+- FamousNocturne-Regular.otf & FamousNocturne-Italic.otf (derived from Cormorant Garamond, SIL OFL 1.1)
+- FamousAtelier-Sans.otf (derived from Plus Jakarta Sans, SIL OFL 1.1)
+- FamousCipher-Mono.otf (derived from Space Mono, SIL OFL 1.1)
+
+Licensed under the SIL Open Font License, Version 1.1.
