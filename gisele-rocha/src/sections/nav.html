@@ -1,0 +1,57 @@
+<header class="nav" id="nav">
+  <div class="nav__dentro">
+    <a class="nav__marca" href="#topo" aria-label="Gisele Rocha — Início">
+      <svg class="nav__logo" aria-hidden="true"><use href="#u-gr" /></svg>
+      <span>Gisele Rocha</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navegação principal">
+      <a class="nav__link" href="#casos" data-nav="casos">Projetos</a>
+      <a class="nav__link" href="#bastidor" data-nav="bastidor">Como Trabalho</a>
+      <a class="nav__link" href="#sobre" data-nav="sobre">Sobre Mim</a>
+      <a class="nav__link" href="#trajetoria" data-nav="trajetoria">Experiência</a>
+      <a class="nav__link" href="#contato" data-nav="contato">Contato</a>
+    </nav>
+
+    <div class="nav__acoes">
+      <a class="nav__cta" href="#contato">
+        <span>Falar comigo</span>
+        <svg aria-hidden="true"><use href="#u-ne" /></svg>
+      </a>
+      <button
+        class="nav__menu-btn"
+        type="button"
+        id="nav-menu-btn"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        <svg aria-hidden="true"><use href="#u-menu" /></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav__progresso" id="nav-progresso" aria-hidden="true"></div>
+</header>
+
+<div class="nav-drawer" id="nav-drawer" role="dialog" aria-modal="true" aria-label="Menu de navegação" data-lenis-prevent hidden>
+  <div class="nav-drawer__topo">
+    <span class="secao__rotulo">Menu</span>
+    <button class="nav-drawer__fechar" type="button" id="nav-drawer-fechar" aria-label="Fechar menu">
+      <svg aria-hidden="true"><use href="#u-fechar" /></svg>
+    </button>
+  </div>
+
+  <nav class="nav-drawer__links" aria-label="Menu móvel">
+    <a href="#topo" data-drawer-link>Início</a>
+    <a href="#casos" data-drawer-link>Projetos Realizados</a>
+    <a href="#bastidor" data-drawer-link>Como Trabalho</a>
+    <a href="#sobre" data-drawer-link>Sobre Mim</a>
+    <a href="#trajetoria" data-drawer-link>Experiência (2001–2026)</a>
+    <a href="#contato" data-drawer-link>Contato</a>
+  </nav>
+
+  <div class="nav-drawer__pe">
+    <a href="mailto:gisacarla@hotmail.com">gisacarla@hotmail.com</a>
+    <a href="https://wa.me/5511969007333" target="_blank" rel="noopener noreferrer">(11) 96900-7333 · WhatsApp</a>
+  </div>
+</div>

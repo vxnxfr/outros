@@ -1,0 +1,186 @@
+.trajetoria__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: calc(40 * var(--su));
+  align-items: start;
+}
+
+.sanfona {
+  border-top: 1px solid var(--line-strong);
+}
+
+.sanfona__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.sanfona__gatilho {
+  width: 100%;
+  min-height: 68px;
+  padding: 18px 10px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.sanfona__gatilho:hover {
+  background: rgba(245, 239, 232, 0.03);
+}
+
+.sanfona__gatilho:hover .sanfona__sinal {
+  border-color: var(--champagne);
+  color: var(--champagne);
+}
+
+.sanfona__ano {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.sanfona__item.is-open .sanfona__ano {
+  color: var(--carmine-bright);
+  font-weight: 700;
+}
+
+.sanfona__cargo {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.sanfona__empresa {
+  display: block;
+  font-size: 13.5px;
+  color: var(--champagne);
+  margin-top: 3px;
+}
+
+.sanfona__sinal {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--ink-2);
+  transition: transform 0.35s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.sanfona__item.is-open .sanfona__sinal {
+  border-color: var(--carmine);
+  color: var(--champagne);
+  transform: rotate(180deg);
+}
+
+.sanfona__corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding: 0 0 0 186px;
+  transition: grid-template-rows 0.48s var(--ease), opacity 0.36s var(--ease), padding-bottom 0.48s var(--ease);
+}
+
+.sanfona__item.is-open .sanfona__corpo {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  padding-bottom: 22px;
+}
+
+.sanfona__inner {
+  overflow: hidden;
+}
+
+.sanfona__corpo ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sanfona__corpo li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.sanfona__corpo li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--carmine-bright);
+}
+
+.marcos {
+  padding: calc(10 * var(--su)) 0 0 calc(28 * var(--su));
+  border-left: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.marcos__titulo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.marcos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.marcos__lista li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.marcos__lista strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.marcos__lista span {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 900px) {
+  .trajetoria__grade {
+    grid-template-columns: 1fr;
+  }
+  .sanfona__gatilho {
+    grid-template-columns: minmax(0, 1fr) 36px;
+  }
+  .sanfona__ano {
+    grid-column: 1 / -1;
+  }
+  .sanfona__corpo {
+    padding: 0;
+  }
+  .sanfona__item.is-open .sanfona__corpo {
+    padding-bottom: 20px;
+  }
+  .marcos {
+    border-left: 0;
+    border-top: 1px solid var(--line-strong);
+    padding: 24px 0 0;
+  }
+}

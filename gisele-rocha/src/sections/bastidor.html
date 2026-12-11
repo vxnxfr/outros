@@ -1,0 +1,134 @@
+<section class="secao bastidor" id="bastidor" data-montagem="bastidor">
+  <div class="secao__dentro">
+    <div class="secao__topo">
+      <div>
+        <span class="secao__rotulo" data-camada="texto">02 / Como Trabalho</span>
+        <h2 class="titulo-editorial" data-camada="texto">
+          Do planejamento. <span class="acento-carmim nowrap">À campanha no ar<span class="ponto-quadrado">.</span></span>
+        </h2>
+        <p class="casos__guia" data-camada="texto">
+          Use os botões abaixo ou arraste o círculo vermelho para comparar o rascunho inicial com o resultado final.
+        </p>
+      </div>
+    </div>
+
+    <div class="bastidor__controles" data-camada="bloco">
+      <button class="aba" type="button" data-comp-preset="92">1. Ver Planejamento</button>
+      <button class="aba" type="button" data-comp-preset="50" aria-pressed="true">Comparar metade a metade</button>
+      <button class="aba" type="button" data-comp-preset="8">2. Ver Campanha Pronta</button>
+    </div>
+
+    <div class="bastidor__grid">
+      <div class="comparador" id="comparador" data-camada="bloco" style="--split: 50%">
+        <img
+          class="comparador__img"
+          src="/img/palco-final.webp"
+          width="1280"
+          height="800"
+          alt="Campanha e evento no ar com palco e etapas publicadas"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="comparador__antes">
+          <img
+            class="comparador__img"
+            src="/img/palco-blueprint.webp"
+            width="1280"
+            height="800"
+            alt="Rascunho inicial de planejamento da campanha e do evento"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <span class="comparador__tag comparador__tag--esq">Antes · Planejamento</span>
+        <span class="comparador__tag comparador__tag--dir">Depois · No ar</span>
+        <div class="comparador__divisor" aria-hidden="true"></div>
+        <button
+          class="comparador__alca"
+          id="comparador-alca"
+          type="button"
+          role="slider"
+          aria-label="Arraste para comparar o planejamento inicial e a campanha pronta"
+          aria-valuemin="5"
+          aria-valuemax="95"
+          aria-valuenow="50"
+        >
+          <svg aria-hidden="true"><use href="#u-arraste" /></svg>
+        </button>
+      </div>
+
+      <aside class="bastidor__ficha" data-camada="bloco">
+        <span class="secao__rotulo">Passo a passo da entrega</span>
+        <h3>Organização clara antes de colocar a campanha na rua.</h3>
+        <p>
+          Todo projeto começa ouvindo as áreas envolvidas, definindo orçamento e alinhando fornecedores — assim a equipe trabalha tranquila e o público recebe uma entrega consistente.
+        </p>
+        <ul class="bastidor__lista">
+          <li><strong>Etapa 1</strong><span>Escuta, metas e orçamento</span></li>
+          <li><strong>Etapa 2</strong><span>Ideia central e materiais de divulgação</span></li>
+          <li><strong>Etapa 3</strong><span>Realização do evento e apoio às vendas</span></li>
+          <li><strong>Etapa 4</strong><span>Pesquisa de opinião e avaliação de resultados</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- Cinco Frentes Estratégicas Interativas -->
+    <div class="ecossistema" id="ecossistema">
+      <div class="secao__topo">
+        <div>
+          <span class="secao__rotulo" data-camada="texto">Cinco Pilares da Atuação</span>
+          <h2 class="titulo-editorial" data-camada="texto">
+            O que sustenta uma <span class="nowrap"><em>marca</em><span class="ponto-quadrado">.</span></span>
+          </h2>
+          <p class="casos__guia" data-camada="texto">
+            Clique em qualquer esfera no mapa ao lado ou nos botões abaixo para conhecer cada pilar.
+          </p>
+        </div>
+      </div>
+
+      <div class="ecossistema__grade">
+        <div class="ecossistema__palco" data-camada="bloco">
+          <canvas class="ecossistema__canvas" id="ecosystem-canvas" aria-label="Mapa interativo dos cinco pilares de atuação"></canvas>
+          <div class="eco-labels" id="eco-labels" aria-hidden="false">
+            <button class="eco-label is-active" type="button" data-pilar-pin="0">01 Marca</button>
+            <button class="eco-label" type="button" data-pilar-pin="1">02 Captação</button>
+            <button class="eco-label" type="button" data-pilar-pin="2">03 Eventos</button>
+            <button class="eco-label" type="button" data-pilar-pin="3">04 Equipe</button>
+            <button class="eco-label" type="button" data-pilar-pin="4">05 Gestão</button>
+          </div>
+          <span class="ecossistema__dica">Arraste para girar · Clique em um pilar</span>
+        </div>
+
+        <div class="ecossistema__painel" data-camada="bloco">
+          <div class="pilares-nav" id="pilares-nav" role="tablist" aria-label="Pilares da atuação">
+            <button class="pilar-btn is-active" type="button" id="tab-pilar-0" data-pilar="0" role="tab" aria-selected="true" aria-controls="pilar-detalhe">01 Marca</button>
+            <button class="pilar-btn" type="button" id="tab-pilar-1" data-pilar="1" role="tab" aria-selected="false" aria-controls="pilar-detalhe">02 Captação</button>
+            <button class="pilar-btn" type="button" id="tab-pilar-2" data-pilar="2" role="tab" aria-selected="false" aria-controls="pilar-detalhe">03 Eventos</button>
+            <button class="pilar-btn" type="button" id="tab-pilar-3" data-pilar="3" role="tab" aria-selected="false" aria-controls="pilar-detalhe">04 Equipe</button>
+            <button class="pilar-btn" type="button" id="tab-pilar-4" data-pilar="4" role="tab" aria-selected="false" aria-controls="pilar-detalhe">05 Gestão</button>
+          </div>
+
+          <div id="pilar-detalhe" role="tabpanel" aria-labelledby="tab-pilar-0" aria-live="polite">
+            <span class="pilar-detalhe__indice" id="pilar-indice">PILAR 01 / 05</span>
+            <h3 class="pilar-detalhe__titulo" id="pilar-titulo">Marca &amp; Posicionamento</h3>
+            <p class="pilar-detalhe__sub" id="pilar-sub">Identidade clara para quem decide e para quem compra</p>
+            <p class="pilar-detalhe__desc" id="pilar-desc">
+              Construção e fortalecimento de marcas institucionais com mensagem coerente entre diretoria, equipe comercial e público final — aplicada com profundidade no Anhembi Tênis Clube e na Faculdade FIPECAFI.
+            </p>
+          </div>
+
+          <ul class="tags" id="pilar-tags">
+            <li>Posicionamento da marca</li>
+            <li>Comunicação clara</li>
+            <li>Consistência em todos os canais</li>
+          </ul>
+
+          <div class="pilar-stepper">
+            <button class="comp-btn" type="button" id="pilar-prev">← Anterior</button>
+            <button class="comp-btn" type="button" id="pilar-next">Próximo pilar →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

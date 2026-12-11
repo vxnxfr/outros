@@ -1,0 +1,143 @@
+<section class="secao contato" id="contato" data-montagem="contato">
+  <canvas class="contato__canvas" id="finale-canvas" aria-hidden="true"></canvas>
+
+  <div class="secao__dentro">
+    <div class="contato__grid">
+      <div>
+        <span class="secao__rotulo" data-camada="texto">05 / Contato</span>
+        <h2 class="contato__fecho" data-camada="texto">
+          Vamos construir a próxima <span class="nowrap"><em>entrega</em><span class="ponto-quadrado">.</span></span>
+        </h2>
+        <p class="contato__sub" data-camada="texto">
+          Aberta a posições de coordenação, gerência e consultoria em Comunicação Estratégica, Gestão de Marca, Marketing Educacional e Eventos Corporativos.
+        </p>
+
+        <div class="contato__acoes-topo" data-camada="texto">
+          <button class="contato__imprimir" type="button" id="btn-imprimir">
+            <svg aria-hidden="true"><use href="#u-print" /></svg>
+            <span>Imprimir resumo executivo</span>
+          </button>
+        </div>
+
+        <ul class="canais" data-camada="bloco">
+          <li class="canal">
+            <a class="canal__esq" href="mailto:gisacarla@hotmail.com">
+              <span class="anel" aria-hidden="true"><svg><use href="#u-mail" /></svg></span>
+              <span>
+                <span class="canal__rotulo">E-mail direto</span>
+                <span class="canal__valor">gisacarla@hotmail.com</span>
+              </span>
+            </a>
+            <button class="canal__copiar" type="button" id="copiar-email">Copiar</button>
+          </li>
+
+          <li class="canal">
+            <a class="canal__link" href="https://wa.me/5511969007333" target="_blank" rel="noopener noreferrer">
+              <span class="canal__esq">
+                <span class="anel" aria-hidden="true"><svg><use href="#u-phone" /></svg></span>
+                <span>
+                  <span class="canal__rotulo">Telefone &amp; WhatsApp</span>
+                  <span class="canal__valor">(11) 96900-7333</span>
+                </span>
+              </span>
+              <svg class="canal__seta" width="16" height="16" aria-hidden="true"><use href="#u-ne" /></svg>
+            </a>
+          </li>
+
+          <li class="canal">
+            <a class="canal__link" href="https://www.linkedin.com/in/giseleferreira" target="_blank" rel="noopener noreferrer">
+              <span class="canal__esq">
+                <span class="anel" aria-hidden="true"><svg><use href="#u-linkedin" /></svg></span>
+                <span>
+                  <span class="canal__rotulo">LinkedIn</span>
+                  <span class="canal__valor">linkedin.com/in/giseleferreira</span>
+                </span>
+              </span>
+              <svg class="canal__seta" width="16" height="16" aria-hidden="true"><use href="#u-ne" /></svg>
+            </a>
+          </li>
+
+          <li class="canal">
+            <div class="canal__esq">
+              <span class="anel" aria-hidden="true"><svg><use href="#u-local" /></svg></span>
+              <span>
+                <span class="canal__rotulo">Base de atuação</span>
+                <span class="canal__valor">São Paulo, SP · Brasil</span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contato__direita">
+        <div class="replay-card" data-camada="bloco">
+          <div>
+            <span class="replay-card__tag">Apresentação</span>
+            <h3>Rever a abertura.</h3>
+            <p>Volte ao topo e acompanhe a apresentação desde o início.</p>
+          </div>
+          <button class="replay-card__play" type="button" id="replay-card-btn" aria-label="Rever apresentação desde o início">
+            <svg aria-hidden="true"><use href="#u-play" /></svg>
+          </button>
+        </div>
+
+        <form class="brief-form" id="brief-form" novalidate data-camada="bloco">
+          <div>
+            <h3>Enviar mensagem ou convite de entrevista</h3>
+            <p class="brief-form__guia">Escolha como prefere falar: WhatsApp, e-mail ou cópia pronta da mensagem.</p>
+          </div>
+          <div class="brief-form__campo">
+            <label for="brief-nome">Seu nome ou empresa</label>
+            <input
+              id="brief-nome"
+              type="text"
+              name="nome"
+              required
+              autocomplete="name"
+              aria-describedby="brief-feedback"
+              placeholder="Ex.: Maria Silva · Empresa X"
+            />
+          </div>
+          <div class="brief-form__campo">
+            <label for="brief-email">Seu e-mail</label>
+            <input
+              id="brief-email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              aria-describedby="brief-feedback"
+              placeholder="voce@empresa.com.br"
+            />
+          </div>
+          <div class="brief-form__campo">
+            <label for="brief-mensagem">Desafio, vaga ou projeto</label>
+            <textarea
+              id="brief-mensagem"
+              name="mensagem"
+              rows="3"
+              required
+              aria-describedby="brief-feedback"
+              placeholder="Conte brevemente sobre a oportunidade ou projeto de marketing..."
+            ></textarea>
+          </div>
+          <div class="brief-form__acoes">
+            <button class="brief-form__enviar" type="button" id="brief-whatsapp">Enviar por WhatsApp</button>
+            <button class="brief-form__copiar" type="submit">Abrir no e-mail</button>
+            <button class="brief-form__copiar" type="button" id="brief-copiar">Copiar texto</button>
+          </div>
+          <p class="brief-form__feedback" id="brief-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <footer class="rodape">
+      <span>© 2026 Gisele Ferreira Rocha · Portfólio Autoral</span>
+      <span>Comunicação Estratégica · Branding · Eventos · São Paulo, SP</span>
+      <a class="rodape__topo" href="#topo">
+        <span>Voltar ao topo</span>
+        <svg aria-hidden="true"><use href="#u-cima" /></svg>
+      </a>
+    </footer>
+  </div>
+</section>

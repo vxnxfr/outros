@@ -1,0 +1,508 @@
+.casos__guia {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+.casos__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aba {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: all var(--t-fast) var(--ease);
+}
+
+.aba:hover {
+  border-color: var(--champagne);
+  color: var(--ink);
+}
+
+.aba[aria-pressed='true'] {
+  background: var(--carmine);
+  border-color: var(--carmine);
+  color: var(--on-accent);
+}
+
+.casos__busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 260px;
+  flex: 0 1 340px;
+}
+
+.casos__busca svg {
+  position: absolute;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.casos__busca input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 88px 0 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.casos__busca input:focus {
+  border-color: var(--champagne);
+}
+
+.casos__busca input::placeholder {
+  color: var(--ink-3);
+}
+
+.casos__limpar {
+  position: absolute;
+  right: 12px;
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--champagne);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.casos__limpar:hover {
+  color: var(--ink);
+}
+
+.casos__contagem-barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.casos__contador {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.casos__ver-todos {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--champagne);
+  border-bottom: 1px solid rgba(214, 176, 122, 0.45);
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.casos__ver-todos:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.casos__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(28 * var(--su));
+}
+
+.caso-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.caso-card:hover,
+.caso-card:focus-within {
+  transform: translateY(-4px);
+  border-color: rgba(214, 176, 122, 0.55);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.caso-card.is-hidden {
+  display: none;
+}
+
+.caso-card__midia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b090d;
+  border-bottom: 1px solid var(--line);
+}
+
+.caso-card__midia > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease);
+}
+
+.caso-card:hover .caso-card__midia > img,
+.caso-card:focus-within .caso-card__midia > img {
+  transform: scale(1.03);
+}
+
+.caso-card__hover-tag {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(8, 7, 10, 0.88);
+  border: 1px solid rgba(214, 176, 122, 0.45);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--champagne);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.caso-card__logo-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(8, 7, 10, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(245, 239, 232, 0.18);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.caso-card__logo-badge img {
+  height: 22px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+.caso-card:hover .caso-card__hover-tag,
+.caso-card:focus-within .caso-card__hover-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.caso-card__corpo {
+  padding: calc(26 * var(--su));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.caso-card__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.caso-card__num {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--carmine-bright);
+}
+
+.caso-card__etiqueta {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(214, 176, 122, 0.1);
+  border: 1px solid rgba(214, 176, 122, 0.35);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--champagne);
+}
+
+.caso-card__periodo {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.caso-card__titulo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: calc(24 * var(--su));
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.caso-card__local {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  margin-top: -6px;
+}
+
+.caso-card__cargo {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--champagne);
+}
+
+.caso-card__resumo {
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+
+.caso-card__destaques {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.caso-card__destaques li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.caso-card__destaques li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--carmine-bright);
+}
+
+.caso-card__rodape {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.caso-card__abrir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.caso-card:hover .caso-card__abrir,
+.caso-card:focus-within .caso-card__abrir {
+  background: var(--carmine);
+  border-color: var(--carmine);
+  color: var(--on-accent);
+}
+
+.caso-card__abrir svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.caso-card:hover .caso-card__abrir svg,
+.caso-card:focus-within .caso-card__abrir svg {
+  transform: translateX(4px);
+}
+
+.casos__vazio {
+  display: none;
+  margin-top: 24px;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px dashed var(--line-strong);
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.casos__vazio.is-visible {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Faixa de competências */
+.competencias {
+  margin-top: calc(74 * var(--su));
+  padding-top: calc(40 * var(--su));
+  border-top: 1px solid var(--line);
+}
+
+.competencias__topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.competencias__controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.comp-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.comp-btn:hover {
+  border-color: var(--champagne);
+  color: var(--ink);
+}
+
+.competencias__janela {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.competencias__trilho {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  width: max-content;
+  animation: compScroll 55s linear infinite;
+}
+
+.competencias__janela:hover .competencias__trilho,
+.competencias__janela.is-paused .competencias__trilho {
+  animation-play-state: paused;
+}
+
+.competencias__janela.is-grid {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.competencias__janela.is-grid .competencias__trilho {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  animation: none;
+}
+
+.competencias__janela.is-grid .comp-item[data-clone] {
+  display: none;
+}
+
+.comp-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 32px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.comp-item::after {
+  content: '·';
+  color: var(--champagne);
+  font-family: var(--font-serif);
+}
+
+.comp-item--serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 27px;
+  color: var(--champagne);
+}
+
+.competencias__janela.is-grid .comp-item {
+  padding: 16px 12px 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16.5px;
+}
+
+.competencias__janela.is-grid .comp-item::after {
+  display: none;
+}
+
+.competencias__janela.is-grid .comp-item--serif {
+  font-size: 21px;
+}
+
+@keyframes compScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 760px) {
+  .casos__grade {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .casos__busca {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .caso-card__hover-tag {
+    display: none;
+  }
+  .competencias__topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .competencias__controles {
+    flex-wrap: wrap;
+  }
+  .competencias__janela.is-grid .competencias__trilho {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,138 @@
+/* Folha de impressão executiva (Ctrl+P ou botão Imprimir resumo) */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  body::after,
+  .nav,
+  .nav-drawer,
+  .abertura,
+  .modal,
+  .cursor-aura,
+  .hero__canvas,
+  .contato__canvas,
+  .hero__titulo,
+  .hero__acoes,
+  .hero__pe,
+  .casos__barra,
+  .competencias,
+  .bastidor,
+  .replay-card,
+  .brief-form,
+  .canal__copiar,
+  .caso-card__rodape,
+  .marcos,
+  .rodape__topo,
+  .skip-link {
+    display: none !important;
+  }
+
+  .secao {
+    padding: 14pt 0 !important;
+    border-top: 1pt solid #cccccc !important;
+    break-inside: avoid;
+  }
+
+  .hero {
+    min-height: auto !important;
+    padding: 0 0 14pt !important;
+    background: none !important;
+  }
+
+  .hero__palco {
+    display: grid !important;
+    grid-template-columns: 1fr 120pt !important;
+    gap: 16pt !important;
+  }
+
+  .hero__foto {
+    grid-column: 2 !important;
+    margin: 0 !important;
+  }
+
+  .hero__retrato {
+    width: 110pt !important;
+  }
+
+  .hero__dir {
+    grid-column: 1 / -1 !important;
+    align-items: flex-start !important;
+  }
+
+  .hero__numeros {
+    flex-direction: row !important;
+    gap: 24pt !important;
+    max-width: none !important;
+  }
+
+  .sobre__grade {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .sobre__card {
+    background: #f6f4f1 !important;
+    color: #111111 !important;
+    border: 1pt solid #cccccc !important;
+    grid-column: 1 / -1 !important;
+  }
+
+  .sobre__frase,
+  .sobre__assina,
+  .sobre__mentoria,
+  .sobre__mentoria strong {
+    color: #111111 !important;
+  }
+
+  .sanfona__corpo {
+    display: block !important;
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    padding: 0 0 10pt 0 !important;
+  }
+
+  .sanfona__sinal {
+    display: none !important;
+  }
+
+  .casos__grade {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12pt !important;
+  }
+
+  .caso-card {
+    background: #ffffff !important;
+    border: 1pt solid #cccccc !important;
+  }
+
+  .caso-card__midia {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    color: #111111 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  .hero__papel-1,
+  .hero__cargo,
+  .secao__rotulo,
+  .caso-card__num,
+  .caso-card__cargo,
+  .sobre__ano,
+  .sanfona__empresa {
+    color: #7a1424 !important;
+  }
+}

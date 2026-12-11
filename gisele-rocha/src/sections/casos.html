@@ -1,0 +1,266 @@
+<section class="secao casos" id="casos" data-montagem="casos">
+  <div class="secao__dentro">
+    <div class="secao__topo">
+      <div>
+        <span class="secao__rotulo" data-camada="texto">01 / Projetos em Destaque</span>
+        <h2 class="titulo-display" data-camada="texto">
+          Trabalho que gera <span class="nowrap"><em>resultado</em><span class="ponto-quadrado">.</span></span>
+        </h2>
+        <p class="casos__guia" data-camada="texto">
+          Filtre por área ou clique em qualquer projeto abaixo para ler a história completa.
+        </p>
+      </div>
+      <a class="link-seta" href="#trajetoria" data-camada="texto">
+        <span>Ver linha do tempo completa</span>
+        <svg aria-hidden="true"><use href="#u-dir" /></svg>
+      </a>
+    </div>
+
+    <div class="casos__barra" data-camada="bloco">
+      <div class="abas" role="group" aria-label="Filtrar projetos por área">
+        <button class="aba" type="button" data-filtro="todos" aria-pressed="true">Todos (4)</button>
+        <button class="aba" type="button" data-filtro="branding" aria-pressed="false">Eventos e Marca (1)</button>
+        <button class="aba" type="button" data-filtro="educacao" aria-pressed="false">Educação (2)</button>
+        <button class="aba" type="button" data-filtro="varejo" aria-pressed="false">Varejo e Lojas (1)</button>
+      </div>
+
+      <label class="casos__busca">
+        <span class="sr-only">Procurar projeto por nome ou assunto</span>
+        <svg aria-hidden="true"><use href="#u-busca" /></svg>
+        <input id="casos-busca-input" type="search" placeholder="Procurar empresa ou assunto..." autocomplete="off" />
+        <button class="casos__limpar" id="casos-limpar" type="button" hidden>Limpar</button>
+      </label>
+    </div>
+
+    <div class="casos__contagem-barra">
+      <p class="casos__contador" id="casos-contador" aria-live="polite">Mostrando 4 de 4 projetos</p>
+      <button class="casos__ver-todos" id="casos-ver-todos" type="button" hidden>Mostrar todos</button>
+    </div>
+
+    <div class="casos__grade" id="casos-grade">
+      <article
+        class="caso-card"
+        data-camada="bloco"
+        data-caso="anhembi"
+        data-tipo="branding"
+        data-busca="anhembi tenis clube marca eventos arena cup anhembiadas endomarketing associados"
+      >
+        <div class="caso-card__midia">
+          <img
+            src="/img/case-anhembi.webp"
+            width="1280"
+            height="800"
+            alt="Fachada oficial da portaria do Anhembi Tênis Clube em Alto de Pinheiros, São Paulo"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="caso-card__logo-badge">
+            <img src="/img/logos/logo-anhembi.webp" width="359" height="96" alt="Logotipo Anhembi Tênis Clube" loading="lazy" decoding="async" />
+          </span>
+          <span class="caso-card__hover-tag">Clique para ler completo ↗</span>
+        </div>
+        <div class="caso-card__corpo">
+          <div class="caso-card__cabecalho">
+            <span class="caso-card__num">01</span>
+            <span class="caso-card__etiqueta">Eventos e Marca</span>
+            <span class="caso-card__periodo">2025 – 2026</span>
+          </div>
+          <h3 class="caso-card__titulo">Anhembi Tênis Clube</h3>
+          <p class="caso-card__local">Alto de Pinheiros · São Paulo</p>
+          <p class="caso-card__cargo">Coordenadora de Comunicação e Marketing</p>
+          <p class="caso-card__resumo">
+            Fortalecimento da imagem do clube, campanhas dentro e fora do ambiente digital e liderança da comunicação de grandes eventos como os 65 e 66 anos.
+          </p>
+          <ul class="caso-card__destaques">
+            <li>Anhembi Arena Cup, Anhembíadas e 65/66 anos</li>
+            <li>Pesquisas de satisfação com associados</li>
+            <li>Comunicação interna e coordenação de equipe</li>
+          </ul>
+          <div class="caso-card__rodape">
+            <button class="caso-card__abrir" type="button" data-abrir-caso="anhembi">
+              <span>Ver história completa</span>
+              <svg aria-hidden="true"><use href="#u-dir" /></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="caso-card"
+        data-camada="bloco"
+        data-caso="fipecafi"
+        data-tipo="educacao"
+        data-busca="faculdade fipecafi educacao marketing educacional captacao inbound alunos mba"
+      >
+        <div class="caso-card__midia">
+          <img
+            src="/img/case-fipecafi.webp"
+            width="1280"
+            height="800"
+            alt="Auditório principal da Faculdade FIPECAFI na Bela Vista, São Paulo"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="caso-card__logo-badge">
+            <img src="/img/logos/logo-fipecafi.svg" width="110" height="20" alt="Logotipo Faculdade FIPECAFI" loading="lazy" decoding="async" />
+          </span>
+          <span class="caso-card__hover-tag">Clique para ler completo ↗</span>
+        </div>
+        <div class="caso-card__corpo">
+          <div class="caso-card__cabecalho">
+            <span class="caso-card__num">02</span>
+            <span class="caso-card__etiqueta">Educação</span>
+            <span class="caso-card__periodo">2017 – 2024</span>
+          </div>
+          <h3 class="caso-card__titulo">Faculdade FIPECAFI</h3>
+          <p class="caso-card__local">Bela Vista (região da Av. Paulista) · São Paulo</p>
+          <p class="caso-card__cargo">Supervisora de Marketing</p>
+          <p class="caso-card__resumo">
+            Quase sete anos conduzindo comunicação institucional, posicionamento de marca e estratégias para atrair novos alunos em referência nacional de finanças e negócios.
+          </p>
+          <ul class="caso-card__destaques">
+            <li>Campanhas para Graduação, Pós e MBAs</li>
+            <li>Parceria direta com vendas e área acadêmica</li>
+            <li>Gestão de agências e eventos corporativos</li>
+          </ul>
+          <div class="caso-card__rodape">
+            <button class="caso-card__abrir" type="button" data-abrir-caso="fipecafi">
+              <span>Ver história completa</span>
+              <svg aria-hidden="true"><use href="#u-dir" /></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="caso-card"
+        data-camada="bloco"
+        data-caso="trevisan"
+        data-tipo="educacao"
+        data-busca="trevisan escola negocios sao paulo rio de janeiro ribeirao bonito retorno midia eventos"
+      >
+        <div class="caso-card__midia">
+          <img
+            src="/img/case-trevisan.webp"
+            width="1280"
+            height="800"
+            alt="Sede oficial da Trevisan Escola de Negócios em São Paulo"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="caso-card__logo-badge">
+            <img src="/img/logos/logo-trevisan.svg" width="211" height="29" alt="Logotipo Trevisan Escola de Negócios" loading="lazy" decoding="async" />
+          </span>
+          <span class="caso-card__hover-tag">Clique para ler completo ↗</span>
+        </div>
+        <div class="caso-card__corpo">
+          <div class="caso-card__cabecalho">
+            <span class="caso-card__num">03</span>
+            <span class="caso-card__etiqueta">Educação</span>
+            <span class="caso-card__periodo">2012 – 2017</span>
+          </div>
+          <h3 class="caso-card__titulo">Trevisan Escola de Negócios</h3>
+          <p class="caso-card__local">Jardim Paulista · SP, RJ e Ribeirão Bonito</p>
+          <p class="caso-card__cargo">Supervisora de Marketing</p>
+          <p class="caso-card__resumo">
+            Gestão do orçamento de marketing das unidades de São Paulo, Rio de Janeiro e Ribeirão Bonito, unindo anúncios, imprensa, eventos e retorno financeiro.
+          </p>
+          <ul class="caso-card__destaques">
+            <li>Gestão simultânea de 3 unidades (SP, RJ e interior)</li>
+            <li>Orçamento de Google, imprensa e redes sociais</li>
+            <li>Eventos para novos alunos, parceiros e mídia</li>
+          </ul>
+          <div class="caso-card__rodape">
+            <button class="caso-card__abrir" type="button" data-abrir-caso="trevisan">
+              <span>Ver história completa</span>
+              <svg aria-hidden="true"><use href="#u-dir" /></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="caso-card"
+        data-camada="bloco"
+        data-caso="futura"
+        data-tipo="varejo"
+        data-busca="futura imbativel giv varejo lojas fisicas pdv mercado campanhas graficas"
+      >
+        <div class="caso-card__midia">
+          <img
+            src="/img/case-futura.webp"
+            width="1280"
+            height="800"
+            alt="Equipe e produção gráfica no parque industrial da Futura Imbatível (atual FuturaIM)"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="caso-card__logo-badge">
+            <img src="/img/logos/logo-futura.svg" width="851" height="235" alt="Logotipo FuturaIM (Futura Imbatível)" loading="lazy" decoding="async" />
+          </span>
+          <span class="caso-card__hover-tag">Clique para ler completo ↗</span>
+        </div>
+        <div class="caso-card__corpo">
+          <div class="caso-card__cabecalho">
+            <span class="caso-card__num">04</span>
+            <span class="caso-card__etiqueta">Varejo e Lojas</span>
+            <span class="caso-card__periodo">2017</span>
+          </div>
+          <h3 class="caso-card__titulo">Futura Imbatível &amp; GIV</h3>
+          <p class="caso-card__local">Polo Gráfico · São Paulo (atual FuturaIM)</p>
+          <p class="caso-card__cargo">Coordenadora de Marketing</p>
+          <p class="caso-card__resumo">
+            Coordenação do marketing na matriz do polo gráfico para duas marcas, dando suporte direto de vendas para 15 lojas físicas e acompanhando o mercado semana a semana.
+          </p>
+          <ul class="caso-card__destaques">
+            <li>Apoio comercial para 15 lojas físicas</li>
+            <li>Peças mensais, sazonais e pautas de redes sociais</li>
+            <li>Acompanhamento semanal de vendas e mercado</li>
+          </ul>
+          <div class="caso-card__rodape">
+            <button class="caso-card__abrir" type="button" data-abrir-caso="futura">
+              <span>Ver história completa</span>
+              <svg aria-hidden="true"><use href="#u-dir" /></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="casos__vazio" id="casos-vazio">
+      <p>Nenhum projeto encontrado com esse termo.</p>
+      <button class="aba" type="button" id="casos-reset">Ver todos os 4 projetos</button>
+    </div>
+
+    <!-- Lista de especialidades -->
+    <div class="competencias" data-camada="bloco">
+      <div class="competencias__topo">
+        <div>
+          <span class="secao__rotulo">O que eu entrego</span>
+          <h3 class="sobre__h3">Principais áreas de atuação no dia a dia.</h3>
+        </div>
+        <div class="competencias__controles">
+          <button class="comp-btn" type="button" id="comp-pausa" aria-pressed="false">Pausar faixa</button>
+          <button class="comp-btn" type="button" id="comp-grade" aria-expanded="false">Ver lista completa (12)</button>
+        </div>
+      </div>
+
+      <div class="competencias__janela" id="comp-janela">
+        <ul class="competencias__trilho" id="comp-trilho">
+          <li class="comp-item"><span>Comunicação Estratégica</span></li>
+          <li class="comp-item comp-item--serif"><em>Marca &amp; Posicionamento</em></li>
+          <li class="comp-item"><span>Eventos Corporativos</span></li>
+          <li class="comp-item comp-item--serif"><em>Marketing Educacional</em></li>
+          <li class="comp-item"><span>Liderança de Equipes</span></li>
+          <li class="comp-item comp-item--serif"><em>Planejamento de Mídia</em></li>
+          <li class="comp-item"><span>Atração de Clientes</span></li>
+          <li class="comp-item comp-item--serif"><em>Marketing de Conteúdo</em></li>
+          <li class="comp-item"><span>Comunicação Interna</span></li>
+          <li class="comp-item comp-item--serif"><em>Varejo &amp; Lojas Físicas</em></li>
+          <li class="comp-item"><span>Gestão por Resultados</span></li>
+          <li class="comp-item comp-item--serif"><em>Agências &amp; Fornecedores</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

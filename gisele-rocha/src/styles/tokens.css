@@ -1,0 +1,96 @@
+:root {
+  /* Paleta Autoral — Obsidiana Editorial, Carmim Aveludado e Champanhe */
+  --bg: #08070a;
+  --bg-elevated: #110f15;
+  --surface: #15121a;
+  --surface-border: rgba(245, 239, 232, 0.12);
+
+  --ink: #f5efe8;
+  --ink-2: #dad2cb;
+  --ink-3: #b3aaa2;
+  --white: #ffffff;
+
+  --line: rgba(245, 239, 232, 0.09);
+  --line-strong: rgba(245, 239, 232, 0.2);
+
+  --carmine: #c92a42;
+  --carmine-hover: #ab1f35;
+  --carmine-bright: #e84b63;
+  --carmine-deep: #5b101d;
+  --carmine-glow: rgba(201, 42, 66, 0.34);
+  --on-accent: #ffffff; /* Contraste 5.2:1 sobre #c92a42 e 6.8:1 sobre #ab1f35 */
+
+  --champagne: #d6b07a;
+  --champagne-soft: rgba(214, 176, 122, 0.24);
+  --blueprint: #7eb8ff;
+
+  --title-top: #d43850;
+  --title-bottom: #380912;
+
+  /* Tipografia Couture — Sem fontes genéricas de template */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-heading: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  /* Espaçamento, Raios e Sombras */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 112px;
+
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --shadow-soft: 0 18px 42px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 32px 80px rgba(0, 0, 0, 0.72);
+
+  /* Escala de cena (Hero: 1440 x 900) com teto em telas ultrawide */
+  --u: min(1.12px, max(100vw / 1440 * 0.8, min(100vw / 1440, 100svh / 900)));
+  --margin-hero: calc(56 * var(--u));
+
+  /* Escala editorial de página (1280px) */
+  --su: min(1px, 100vw / 1280);
+  --s-h2: clamp(38px, calc(66 * var(--su)), 68px);
+  --s-fecho: clamp(44px, calc(82 * var(--su)), 84px);
+  --s-h3: clamp(19px, calc(22 * var(--su)), 22px);
+  --s-body: clamp(16px, calc(17.5 * var(--su)), 18px);
+  --s-small: clamp(14px, calc(15 * var(--su)), 15.5px);
+  --s-label: 12.5px;
+  --s-space: clamp(76px, calc(116 * var(--su)), 116px);
+  --s-max: 1280px;
+  --s-pad: clamp(20px, calc(48 * var(--su)), 48px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.2s;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --u: calc(100vw / 390);
+    --margin-hero: 16px;
+    --su: min(1px, 100vw / 390);
+    --s-h2: clamp(34px, calc(44 * var(--su)), 46px);
+    --s-fecho: clamp(40px, calc(50 * var(--su)), 52px);
+    --s-h3: 20px;
+    --s-body: 16px;
+    --s-small: 15px;
+    --s-label: 12px;
+    --s-space: 82px;
+    --s-pad: 16px;
+  }
+}
+
+html.reel {
+  --ink: rgb(calc(245 * var(--reel)) calc(239 * var(--reel)) calc(232 * var(--reel)));
+  --white: rgb(calc(255 * var(--reel)) calc(255 * var(--reel)) calc(255 * var(--reel)));
+  scrollbar-width: none;
+}
+html.reel::-webkit-scrollbar {
+  display: none;
+}

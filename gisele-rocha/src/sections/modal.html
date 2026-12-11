@@ -1,0 +1,48 @@
+<div class="modal" id="caso-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+  <div class="modal__backdrop" data-modal-fechar></div>
+  <div class="modal__caixa" data-lenis-prevent>
+    <div class="modal__topo">
+      <div>
+        <div class="modal__marca-linha">
+          <span class="modal__logo-wrap"><img id="modal-logo" src="/img/logos/logo-anhembi.webp" width="359" height="96" decoding="async" alt="" /></span>
+          <span class="secao__rotulo" id="modal-etiqueta">Projeto</span>
+        </div>
+        <h2 class="titulo-editorial" id="modal-titulo">Título</h2>
+        <p class="caso-card__cargo" id="modal-cargo"></p>
+        <p class="caso-card__local" id="modal-local"></p>
+      </div>
+      <button class="modal__fechar" type="button" id="modal-fechar" aria-label="Fechar janela de detalhes">×</button>
+    </div>
+
+    <img class="modal__img" id="modal-img" src="/img/case-anhembi.webp" width="1280" height="800" decoding="async" alt="" />
+
+    <div class="modal__blocos">
+      <div>
+        <span class="modal__sub">O cenário</span>
+        <p class="modal__texto" id="modal-cenario"></p>
+      </div>
+      <div>
+        <span class="modal__sub">Minha atuação</span>
+        <p class="modal__texto" id="modal-atuacao"></p>
+      </div>
+    </div>
+
+    <div>
+      <span class="modal__sub">Principais entregas</span>
+      <ul class="modal__entregas" id="modal-entregas"></ul>
+    </div>
+
+    <ul class="tags" id="modal-tags"></ul>
+
+    <div class="modal__cta-barra">
+      <p class="modal__cta-texto">Quer conversar sobre um desafio parecido na sua organização?</p>
+      <button class="modal__cta-btn" type="button" id="modal-contato">Falar com a Gisele →</button>
+    </div>
+
+    <div class="modal__nav">
+      <button class="modal__nav-btn" type="button" id="modal-prev">← Projeto anterior</button>
+      <span class="modal__nav-pos" id="modal-pos">Projeto 1 de 4</span>
+      <button class="modal__nav-btn modal__nav-btn--next" type="button" id="modal-next">Próximo projeto →</button>
+    </div>
+  </div>
+</div>
