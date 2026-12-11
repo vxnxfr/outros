@@ -1,0 +1,44 @@
+# Dependencies & build
+node_modules/
+dist/
+package-lock.json
+
+# Raw drafts & generated captures
+raw-assets/
+arquivos/
+*.webm
+AGENTS.md
+CLAUDE.md
+COMECE-AQUI.md
+PROMPT.md
+
+# Temporary browser profiles & lock files
+.tmp_*
+**/.tmp_*
+**/edge-*-profile*
+**/temp-profile*
+**/edge-profile-*
+
+# Intermediate video frames & scratch audio
+video/*_frames/
+video/frames/
+video/audio/
+**/video/*_frames/
+**/video/frames/
+**/video/audio/
+
+# Logs & temp files
+*.log
+*.tmp
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# IDE & Editor configs
+.vscode/
+.idea/
+*.swp
