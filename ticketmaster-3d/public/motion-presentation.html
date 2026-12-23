@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ticketmaster Brasil — Apresentação Motion</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #05070e;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #stage {
+    position: relative;
+    width: 1080px; height: 1920px;
+    overflow: hidden;
+    background: #f3f5fa;
+    color: #09111f;
+    transform-origin: center center;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 88px 66px;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+  .bg-light { background: #f3f5fa; color: #09111f; }
+  .bg-blue {
+    background: radial-gradient(circle at 50% 28%, #0a84ff 0%, #026cdf 54%, #013d96 100%);
+    color: #ffffff;
+  }
+  .bg-dark {
+    background: radial-gradient(circle at 50% 40%, #0b1633 0%, #05070e 72%);
+    color: #ffffff;
+  }
+  .kicker {
+    font-size: 32px; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; opacity: 0.72; margin-bottom: 18px; text-align: center;
+  }
+  .headline {
+    font-size: 112px; font-weight: 900; line-height: 0.96;
+    letter-spacing: -0.04em; text-align: center;
+  }
+  .headline-sm { font-size: 72px; line-height: 1.05; letter-spacing: -0.03em; }
+  .tm-blue { color: #026cdf; }
+  .tm-cyan { color: #00e5ff; }
+  .tm-gold { color: #f5b731; }
+
+  .ticket-badge {
+    width: 230px; height: 146px; border-radius: 34px;
+    background: linear-gradient(135deg, #00c6ff 0%, #026cdf 58%, #003ea8 100%);
+    box-shadow: 0 36px 90px rgba(2, 108, 223, 0.36);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 72px; position: relative;
+  }
+  .ticket-badge::before, .ticket-badge::after {
+    content: ''; position: absolute; width: 42px; height: 42px; border-radius: 50%;
+    background: #f3f5fa; top: 52px;
+  }
+  .ticket-badge::before { left: -21px; }
+  .ticket-badge::after { right: -21px; }
+  .ticket-badge span { color: #fff; font-size: 56px; font-weight: 900; font-style: italic; letter-spacing: -0.04em; }
+  .s1-line { font-size: 84px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.06; text-align: center; }
+
+  .search-pill {
+    width: 890px; padding: 30px 42px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 28px 72px rgba(9, 17, 31, 0.12);
+    border: 2px solid rgba(2, 108, 223, 0.16);
+    display: flex; align-items: center; gap: 22px;
+    font-size: 38px; font-weight: 600; color: #1e293b;
+    margin-bottom: 48px;
+  }
+  .search-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: #026cdf; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+  }
+  .cursor-bar { display: inline-block; width: 4px; height: 42px; background: #026cdf; vertical-align: middle; margin-left: 4px; }
+  .mini-grid { display: flex; gap: 22px; justify-content: center; margin-bottom: 62px; }
+  .mini-card {
+    width: 265px; height: 190px; border-radius: 26px;
+    background: #dfe5f0; border: 3px solid #cbd5e1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; color: #64748b; font-size: 24px; font-weight: 700;
+    box-shadow: 0 18px 40px rgba(9,17,31,0.08);
+  }
+  .mini-map-rect { width: 150px; height: 80px; border-radius: 14px; background: #b8c3d4; }
+
+  .s3-card {
+    width: 820px; padding: 48px; border-radius: 42px;
+    background: #ffffff; color: #0f172a;
+    box-shadow: 0 44px 110px rgba(0, 0, 0, 0.34);
+    margin: 46px 0;
+    display: flex; flex-direction: column; align-items: center; gap: 28px;
+  }
+  .flat-map {
+    width: 100%; height: 390px; border-radius: 28px;
+    background: #e2e8f0; display: flex; align-items: center; justify-content: center;
+  }
+  .flat-oval {
+    width: 560px; height: 300px; border-radius: 999px;
+    border: 26px solid #cbd5e1; background: #f1f5f9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: #94a3b8; letter-spacing: 0.12em;
+  }
+  .pill-white {
+    padding: 20px 44px; border-radius: 999px;
+    background: #ffffff; color: #026cdf;
+    font-size: 40px; font-weight: 900; letter-spacing: -0.02em;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.22);
+  }
+
+  .toggle-stack { width: 880px; display: flex; flex-direction: column; gap: 28px; margin: 52px 0; }
+  .toggle-row {
+    width: 100%; padding: 34px 44px; border-radius: 999px;
+    background: #026cdf; color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 42px; font-weight: 800;
+    box-shadow: 0 24px 60px rgba(2, 108, 223, 0.34);
+  }
+  .ios-switch { width: 112px; height: 64px; border-radius: 999px; background: rgba(255, 255, 255, 0.32); padding: 6px; }
+  .ios-knob { width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px rgba(0,0,0,0.22); }
+  .pill-dark {
+    padding: 24px 52px; border-radius: 999px;
+    background: #09111f; color: #fff;
+    font-size: 44px; font-weight: 900; letter-spacing: -0.02em;
+    box-shadow: 0 24px 56px rgba(9, 17, 31, 0.25);
+  }
+
+  .aura-ring {
+    position: absolute; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.68) 0%, rgba(2,108,223,0.45) 45%, transparent 72%);
+    filter: blur(22px);
+  }
+
+  /* Live practical video demo device frame */
+  .device-wrap {
+    perspective: 1800px;
+    width: 960px; height: 610px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 34px 0 26px;
+  }
+  .device-frame {
+    position: relative;
+    width: 950px; height: 536px; border-radius: 32px; overflow: hidden;
+    border: 4px solid rgba(0, 229, 255, 0.62);
+    box-shadow: 0 46px 120px rgba(2, 108, 223, 0.5);
+    background: #05070e;
+  }
+  .device-frame img, .device-frame video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .live-pill {
+    position: absolute; top: 18px; left: 18px; z-index: 6;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 20px; border-radius: 999px;
+    background: rgba(5, 7, 14, 0.82); border: 1.5px solid rgba(0, 229, 255, 0.55);
+    color: #fff; font-size: 21px; font-weight: 800; letter-spacing: 0.04em;
+    backdrop-filter: blur(10px);
+  }
+  .live-dot {
+    width: 12px; height: 12px; border-radius: 50%; background: #ef4444;
+    box-shadow: 0 0 12px #ef4444;
+  }
+  .feature-status-bar {
+    padding: 18px 34px; border-radius: 999px;
+    background: rgba(2, 108, 223, 0.24);
+    border: 2px solid rgba(0, 229, 255, 0.55);
+    color: #fff; font-size: 32px; font-weight: 800;
+    margin-bottom: 24px; text-align: center;
+  }
+  .chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 940px; }
+  .venue-chip {
+    padding: 13px 24px; border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(0,229,255,0.35);
+    color: #e2e8f0; font-size: 24px; font-weight: 700;
+  }
+  .venue-chip.is-lit {
+    background: #026cdf; border-color: #00e5ff; color: #fff;
+    box-shadow: 0 0 22px rgba(0,229,255,0.45);
+  }
+  .holo-sheen {
+    position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    background: linear-gradient(120deg, transparent 25%, rgba(0,229,255,0.3) 48%, rgba(245,183,49,0.24) 56%, transparent 78%);
+  }
+  .brand-word {
+    font-size: 138px; font-weight: 900; font-style: italic; letter-spacing: -0.05em;
+    color: #ffffff; text-shadow: 0 18px 64px rgba(0,229,255,0.45);
+  }
+  .brand-word span { color: #00e5ff; }
+  .brand-sub { font-size: 38px; font-weight: 800; letter-spacing: 0.38em; color: #f5b731; text-transform: uppercase; margin-top: 8px; }
+
+  #webControls {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    z-index: 99; display: flex; gap: 12px;
+    background: rgba(5,7,14,0.82); padding: 10px 18px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(12px);
+  }
+  #webControls button {
+    border: none; background: #026cdf; color: #fff; font-weight: 700;
+    padding: 8px 18px; border-radius: 999px; cursor: pointer; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- S1 -->
+  <section class="scene bg-light" id="s1">
+    <div class="ticket-badge" id="s1Ticket"><span>tm</span></div>
+    <div class="s1-line" id="s1L1">O show é <span class="tm-blue">épico.</span></div>
+    <div class="s1-line" id="s1L2" style="margin-top:20px;">O artista é <span class="tm-blue">histórico.</span></div>
+    <div class="s1-line" id="s1L3" style="margin-top:20px;">O estádio vai <span class="tm-blue">tremer.</span></div>
+  </section>
+
+  <!-- S2 -->
+  <section class="scene bg-light" id="s2">
+    <div class="search-pill">
+      <span class="search-icon">⌕</span>
+      <span id="s2Typed"></span><span class="cursor-bar" id="s2Cur"></span>
+    </div>
+    <div class="mini-grid">
+      <div class="mini-card" id="s2C1"><div class="mini-map-rect"></div><span>Mapa 2D</span></div>
+      <div class="mini-card" id="s2C2"><div class="mini-map-rect"></div><span>Sem vista</span></div>
+      <div class="mini-card" id="s2C3"><div class="mini-map-rect"></div><span>No escuro</span></div>
+    </div>
+    <div class="kicker" style="color:#475569; opacity:1;">Então por que comprar ingresso parece</div>
+    <div class="headline tm-blue" id="s2Big" style="font-size:138px;">tudo igual?</div>
+  </section>
+
+  <!-- S3 -->
+  <section class="scene bg-blue" id="s3">
+    <div class="kicker" style="opacity:0.9; font-size:44px; letter-spacing:0.04em; text-transform:none;">Quem compra hoje</div>
+    <div class="headline" id="s3Big" style="font-size:158px;">SÓ VÊ</div>
+    <div class="s3-card" id="s3Card">
+      <div class="flat-map"><div class="flat-oval">MAPA 2D GENÉRICO</div></div>
+    </div>
+    <div class="pill-white" id="s3Pill">um mapa 2D sem graça</div>
+  </section>
+
+  <!-- S4 -->
+  <section class="scene bg-light" id="s4">
+    <div class="headline headline-sm" style="margin-bottom:12px;">E esse mapa</div>
+    <div class="toggle-stack">
+      <div class="toggle-row" id="s4T1"><span>Visão real do palco</span><div class="ios-switch"><div class="ios-knob" id="s4K1"></div></div></div>
+      <div class="toggle-row" id="s4T2"><span>Assento na arquibancada</span><div class="ios-switch"><div class="ios-knob" id="s4K2"></div></div></div>
+      <div class="toggle-row" id="s4T3"><span>Maquete do estádio</span><div class="ios-switch"><div class="ios-knob" id="s4K3"></div></div></div>
+    </div>
+    <div class="pill-dark" id="s4End">não mostra nada disso.</div>
+  </section>
+
+  <!-- S5 -->
+  <section class="scene bg-dark" id="s5">
+    <div class="aura-ring" id="s5Aura"></div>
+    <div style="position:relative; z-index:2; text-align:center;">
+      <div class="headline" id="s5Text" style="font-size:112px;">AGORA<br/><span class="tm-cyan">TUDO MUDOU.</span></div>
+      <div id="s5Brand" style="margin-top:52px;">
+        <div class="brand-word" style="font-size:108px;">ticket<span>master</span></div>
+        <div class="brand-sub" style="font-size:30px;">Brasil</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6a: LIVE PRACTICAL DEMO 1 — Real Architectural Maquetes -->
+  <section class="scene bg-dark" id="s6a">
+    <div class="kicker tm-cyan" style="opacity:1;">NA PRÁTICA · MAQUETES REAIS</div>
+    <div class="headline headline-sm">Conheça cada estádio<br/><span class="tm-gold">em detalhes</span></div>
+    <div class="device-wrap">
+      <div class="device-frame" id="s6aFrame">
+        <video id="s6aMedia" src="/video-frames/demo-maquetes.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover;opacity:1;"></video>
+        <div class="live-pill"><span class="live-dot"></span> DEMO AO VIVO</div>
+      </div>
+    </div>
+    <div class="feature-status-bar" id="s6aStatus">MorumBIS · Luz de Dia &amp; Rampas</div>
+    <div class="chip-row" id="s6aChips">
+      <span class="venue-chip is-lit">MorumBIS</span>
+      <span class="venue-chip">Nubank Parque</span>
+      <span class="venue-chip">Mineirão</span>
+      <span class="venue-chip">Engenhão</span>
+      <span class="venue-chip">Interlagos</span>
+      <span class="venue-chip">Farmasi Arena</span>
+    </div>
+  </section>
+
+  <!-- S6b: LIVE PRACTICAL DEMO 2 — Show-Night Maquete, Direct Seat Clicks & Pista Premium -->
+  <section class="scene bg-dark" id="s6b">
+    <div class="kicker tm-cyan" style="opacity:1;">NA PRÁTICA · COMPRA INTERATIVA</div>
+    <div class="headline headline-sm">Escolha seu <span class="tm-gold">assento</span><br/>olhando para o palco</div>
+    <div class="device-wrap">
+      <div class="device-frame" id="s6bFrame">
+        <video id="s6bMedia" src="/video-frames/demo-show-seats.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover;opacity:1;"></video>
+        <div class="live-pill"><span class="live-dot"></span> DEMO AO VIVO</div>
+      </div>
+    </div>
+    <div class="feature-status-bar" id="s6bStatus">Maquete do Estádio · Dia de Show</div>
+    <div class="chip-row" id="s6bSteps">
+      <span class="venue-chip is-lit" id="st1">1. Setor</span>
+      <span class="venue-chip" id="st2">2. Cadeiras ✓</span>
+      <span class="venue-chip" id="st3">3. Vista do Palco</span>
+      <span class="venue-chip" id="st4">4. Pista Premium</span>
+    </div>
+  </section>
+
+  <!-- S7: LIVE PRACTICAL DEMO 3 — Checkout & Quentro Digital -->
+  <section class="scene bg-dark" id="s7">
+    <div class="kicker tm-cyan" style="opacity:1;">NA PRÁTICA · CHECKOUT RÁPIDO</div>
+    <div class="headline headline-sm">Ingresso digital<br/><span class="tm-gold">pronto na hora</span></div>
+    <div class="device-wrap">
+      <div class="device-frame" id="s7Frame">
+        <video id="s7Media" src="/video-frames/demo-checkout.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover;opacity:1;"></video>
+        <div class="holo-sheen" id="s7Sheen"></div>
+        <div class="live-pill"><span class="live-dot"></span> DEMO AO VIVO</div>
+      </div>
+    </div>
+    <div class="chip-row">
+      <span class="venue-chip" style="border-color:#10b981;color:#6ee7b7;">Pix 5% OFF ✓</span>
+      <span class="venue-chip" style="border-color:#00e5ff;color:#bae6fd;">Taxas claras ✓</span>
+      <span class="venue-chip" style="border-color:#f5b731;color:#fde68a;">Quentro Digital ✓</span>
+    </div>
+  </section>
+
+  <!-- S8: Keynote Finale -->
+  <section class="scene bg-dark" id="s8">
+    <div class="aura-ring" id="s8Aura"></div>
+    <div id="s8W1" class="headline" style="position:absolute; font-size:150px;">Escolha.</div>
+    <div id="s8W2" class="headline tm-cyan" style="position:absolute; font-size:150px;">Sinta.</div>
+    <div id="s8W3" class="headline tm-gold" style="position:absolute; font-size:150px;">Viva.</div>
+    <div id="s8Final" style="position:relative; z-index:2; text-align:center;">
+      <div class="brand-word">ticket<span>master</span></div>
+      <div class="brand-sub">Brasil</div>
+      <div class="pill-white" style="margin-top:64px; font-size:34px; display:inline-block;">Viva o show desde o primeiro clique ✓</div>
+    </div>
+  </section>
+</div>
+
+<div id="webControls">
+  <button id="btnPlay">Reiniciar</button>
+</div>
+
+<script>
+  const TL = [{"id":"s1","start":0.25,"end":5.89,"voDur":5.42,"dur":5.64},{"id":"s2","start":5.89,"end":9.59,"voDur":3.48,"dur":3.7},{"id":"s3","start":9.59,"end":13.22,"voDur":3.41,"dur":3.630000000000001},{"id":"s4","start":13.22,"end":18.91,"voDur":5.47,"dur":5.6899999999999995},{"id":"s5","start":18.91,"end":22.54,"voDur":3.41,"dur":3.629999999999999},{"id":"s6a","start":22.54,"end":29.639999999999997,"voDur":6.65,"dur":7.099999999999998},{"id":"s6b","start":29.639999999999997,"end":37.07,"voDur":6.98,"dur":7.430000000000003},{"id":"s7","start":37.07,"end":41.629999999999995,"voDur":4.34,"dur":4.559999999999995},{"id":"s8","start":41.629999999999995,"end":49.269999999999996,"voDur":6.14,"dur":7.640000000000001}];
+  const DEMO = {"demo-maquetes":{"name":"demo-maquetes","frameDir":"C:\\Users\\vinic\\.gemini\\antigravity\\brain\\d9475f6c-09e4-401d-ae5b-42e52f15d712\\scratch\\video-recorder\\motion-assets-v2\\demo-frames\\demo-maquetes","count":213},"demo-show-seats":{"name":"demo-show-seats","frameDir":"C:\\Users\\vinic\\.gemini\\antigravity\\brain\\d9475f6c-09e4-401d-ae5b-42e52f15d712\\scratch\\video-recorder\\motion-assets-v2\\demo-frames\\demo-show-seats","count":223},"demo-checkout":{"name":"demo-checkout","frameDir":"C:\\Users\\vinic\\.gemini\\antigravity\\brain\\d9475f6c-09e4-401d-ae5b-42e52f15d712\\scratch\\video-recorder\\motion-assets-v2\\demo-frames\\demo-checkout","count":137}};
+  const TOTAL = 49.270;
+  const IS_RENDER = false;
+
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeBack = (x) => {
+    const t = clamp(x);
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  };
+  const pad4 = (n) => String(n).padStart(4, '0');
+  const sceneEl = (id) => document.getElementById(id);
+
+  function fitWeb() {
+    if (IS_RENDER) return;
+    const sc = Math.min(window.innerWidth / 1080, window.innerHeight / 1920) * 0.94;
+    document.getElementById('stage').style.transform = 'scale(' + sc + ')';
+  }
+  window.addEventListener('resize', fitWeb);
+  fitWeb();
+
+  function setDemoFrame(elemId, clipName, progress) {
+    if (!IS_RENDER) return;
+    const meta = DEMO[clipName];
+    const idx = Math.min(meta.count, Math.max(1, Math.floor(progress * meta.count) + 1));
+    document.getElementById(elemId).src = 'file:///' + meta.frameDir.replace(/\\/g, '/') + '/f_' + pad4(idx) + '.jpg';
+  }
+
+  window.renderAt = function(t) {
+    const active = TL.find((s) => t >= s.start && t < s.end) || TL[t >= TOTAL ? TL.length - 1 : 0];
+    for (const s of TL) {
+      const el = sceneEl(s.id);
+      if (s.id === active.id) {
+        const local = t - s.start;
+        const fadeIn = clamp(local / 0.16);
+        const fadeOut = clamp((s.end - t) / 0.14);
+        el.style.opacity = Math.min(fadeIn, s.id === 's8' ? 1 : fadeOut).toFixed(3);
+      } else {
+        el.style.opacity = '0';
+      }
+    }
+
+    const lt = Math.max(0, t - active.start);
+    const p = clamp(lt / active.dur);
+
+    if (active.id === 's1') {
+      const tk = easeBack(lt / 0.55);
+      document.getElementById('s1Ticket').style.transform = 'scale(' + tk.toFixed(3) + ') translateY(' + ((1 - tk) * 60).toFixed(1) + 'px) rotate(' + (Math.sin(lt * 2.4) * 3).toFixed(2) + 'deg)';
+      ['s1L1','s1L2','s1L3'].forEach((id, idx) => {
+        const lp = easeBack((lt - (0.15 + idx * 0.85)) / 0.42);
+        const node = document.getElementById(id);
+        node.style.opacity = clamp((lt - (0.12 + idx * 0.85)) / 0.2).toFixed(3);
+        node.style.transform = 'translateY(' + ((1 - lp) * 44).toFixed(1) + 'px) scale(' + (0.88 + 0.12 * lp).toFixed(3) + ')';
+      });
+    }
+
+    if (active.id === 's2') {
+      const phrase = 'por que comprar ingresso parece...';
+      document.getElementById('s2Typed').textContent = phrase.slice(0, Math.floor(clamp((lt - 0.15) / 1.15) * phrase.length));
+      document.getElementById('s2Cur').style.opacity = Math.floor(lt * 5) % 2 === 0 ? '1' : '0';
+      ['s2C1','s2C2','s2C3'].forEach((id, idx) => {
+        const cp = easeBack((lt - (0.45 + idx * 0.22)) / 0.4);
+        const el = document.getElementById(id);
+        el.style.opacity = clamp((lt - (0.4 + idx * 0.22)) / 0.18).toFixed(3);
+        el.style.transform = 'translateY(' + ((1 - cp) * 60).toFixed(1) + 'px) rotate(' + ((idx - 1) * 5).toFixed(1) + 'deg)';
+      });
+      const bp = easeBack((lt - 1.25) / 0.45);
+      document.getElementById('s2Big').style.opacity = clamp((lt - 1.2) / 0.2).toFixed(3);
+      document.getElementById('s2Big').style.transform = 'scale(' + (0.7 + 0.3 * bp).toFixed(3) + ')';
+    }
+
+    if (active.id === 's3') {
+      document.getElementById('s3Big').style.transform = 'scale(' + (0.75 + 0.25 * easeBack(lt / 0.42)).toFixed(3) + ')';
+      document.getElementById('s3Card').style.transform = 'translateY(' + ((1 - easeOut((lt - 0.22) / 0.45)) * 110).toFixed(1) + 'px) rotate(' + (-2 + Math.sin(lt * 1.4) * 1.2).toFixed(2) + 'deg)';
+      const pp = easeBack((lt - 0.8) / 0.4);
+      document.getElementById('s3Pill').style.opacity = clamp((lt - 0.78) / 0.2).toFixed(3);
+      document.getElementById('s3Pill').style.transform = 'scale(' + (0.8 + 0.2 * pp).toFixed(3) + ')';
+    }
+
+    if (active.id === 's4') {
+      ['1','2','3'].forEach((n, idx) => {
+        const startAt = 0.28 + idx * (active.voDur * 0.25);
+        const rp = easeBack((lt - startAt) / 0.36);
+        document.getElementById('s4T' + n).style.opacity = clamp((lt - startAt) / 0.16).toFixed(3);
+        document.getElementById('s4T' + n).style.transform = 'translateX(' + ((1 - rp) * -90).toFixed(1) + 'px)';
+        document.getElementById('s4K' + n).style.transform = 'translateX(' + (easeOut((lt - (startAt + 0.25)) / 0.22) * 48).toFixed(1) + 'px)';
+      });
+      const ep = easeBack((lt - (active.voDur * 0.68)) / 0.4);
+      document.getElementById('s4End').style.opacity = clamp((lt - (active.voDur * 0.66)) / 0.2).toFixed(3);
+      document.getElementById('s4End').style.transform = 'scale(' + (0.8 + 0.2 * ep).toFixed(3) + ')';
+    }
+
+    if (active.id === 's5') {
+      document.getElementById('s5Aura').style.transform = 'scale(' + (0.7 + easeOut(p) * 1.65).toFixed(3) + ')';
+      document.getElementById('s5Text').style.transform = 'scale(' + (0.8 + 0.2 * easeBack(lt / 0.45)).toFixed(3) + ')';
+      const br = easeBack((lt - 0.95) / 0.45);
+      document.getElementById('s5Brand').style.opacity = clamp((lt - 0.92) / 0.2).toFixed(3);
+      document.getElementById('s5Brand').style.transform = 'translateY(' + ((1 - br) * 40).toFixed(1) + 'px)';
+    }
+
+    if (active.id === 's6a') {
+      setDemoFrame('s6aMedia', 'demo-maquetes', p);
+      document.getElementById('s6aFrame').style.transform =
+        'rotateX(' + (6 - p * 3).toFixed(2) + 'deg) rotateY(' + (Math.sin(p * Math.PI * 2) * 5).toFixed(2) + 'deg)';
+      const st = document.getElementById('s6aStatus');
+      const chips = document.querySelectorAll('#s6aChips .venue-chip');
+      chips.forEach((c) => c.classList.remove('is-lit'));
+      if (p < 0.45) {
+        st.textContent = 'MorumBIS · Hotspot Rampas Monumentais';
+        chips[0].classList.add('is-lit');
+      } else if (p < 0.72) {
+        st.textContent = 'MorumBIS · Modo Luz Noturna';
+        chips[0].classList.add('is-lit');
+      } else {
+        st.textContent = 'Nubank Parque · Corte Aberto do Teto';
+        chips[1].classList.add('is-lit');
+      }
+    }
+
+    if (active.id === 's6b') {
+      setDemoFrame('s6bMedia', 'demo-show-seats', p);
+      document.getElementById('s6bFrame').style.transform =
+        'rotateX(' + (5 - p * 2.5).toFixed(2) + 'deg) rotateY(' + (Math.cos(p * Math.PI * 2) * 5).toFixed(2) + 'deg)';
+      const st = document.getElementById('s6bStatus');
+      ['st1','st2','st3','st4'].forEach((id) => document.getElementById(id).classList.remove('is-lit'));
+      if (p < 0.25) {
+        st.textContent = 'Maquete em Dia de Show · Clique no Setor';
+        document.getElementById('st1').classList.add('is-lit');
+      } else if (p < 0.56) {
+        st.textContent = 'Cadeira Inferior Oeste · 2 Assentos Selecionados ✓';
+        document.getElementById('st2').classList.add('is-lit');
+      } else if (p < 0.76) {
+        st.textContent = 'Vista do Lugar · Olhando para o Palco';
+        document.getElementById('st3').classList.add('is-lit');
+      } else {
+        st.textContent = 'Pista Premium · Compra Instantânea & ESC';
+        document.getElementById('st4').classList.add('is-lit');
+      }
+    }
+
+    if (active.id === 's7') {
+      setDemoFrame('s7Media', 'demo-checkout', p);
+      document.getElementById('s7Frame').style.transform =
+        'rotateY(' + (Math.sin(p * Math.PI * 2) * 6).toFixed(2) + 'deg) rotateX(5deg)';
+      document.getElementById('s7Sheen').style.transform = 'translateX(' + (-120 + p * 260).toFixed(1) + '%)';
+    }
+
+    if (active.id === 's8') {
+      const w1 = document.getElementById('s8W1');
+      const w2 = document.getElementById('s8W2');
+      const w3 = document.getElementById('s8W3');
+      const fin = document.getElementById('s8Final');
+      w1.style.opacity = lt < 0.7 ? '1' : '0';
+      w1.style.transform = 'scale(' + (0.82 + 0.18 * easeBack(lt / 0.3)).toFixed(3) + ')';
+      w2.style.opacity = lt >= 0.7 && lt < 1.35 ? '1' : '0';
+      w2.style.transform = 'scale(' + (0.82 + 0.18 * easeBack((lt - 0.7) / 0.3)).toFixed(3) + ')';
+      w3.style.opacity = lt >= 1.35 && lt < 2.0 ? '1' : '0';
+      w3.style.transform = 'scale(' + (0.82 + 0.18 * easeBack((lt - 1.35) / 0.3)).toFixed(3) + ')';
+      fin.style.opacity = clamp((lt - 2.0) / 0.32).toFixed(3);
+      fin.style.transform = 'scale(' + (0.84 + 0.16 * easeBack((lt - 2.0) / 0.45)).toFixed(3) + ')';
+      document.getElementById('s8Aura').style.transform = 'scale(' + (0.6 + easeOut((lt - 2.0) / 0.8) * 1.6).toFixed(3) + ')';
+    }
+  };
+
+  window.renderAt(0);
+
+  if (!IS_RENDER) {
+    let startMs = performance.now();
+    const tick = (now) => {
+      window.renderAt(((now - startMs) / 1000) % TOTAL);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    document.getElementById('btnPlay').addEventListener('click', () => { startMs = performance.now(); });
+  }
+</script>
+</body>
+</html>
